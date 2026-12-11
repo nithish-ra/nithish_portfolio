@@ -602,3 +602,73 @@ html:not(.js) .w > span { transform: none; }
 .plate-px { position: absolute; pointer-events: none; z-index: 2; filter: grayscale(.15) contrast(1.03); }
 .plate-corner { z-index: 3; }
 .plate.pixelated .plate-frame img { opacity: var(--img-o, 0); }
+
+
+/* ═══════════════ v4 — the glass deck (Stack) ═══════════════ */
+.glass-sec { position: relative; background-color: var(--paper-2); border-block: 1px solid var(--line); }
+.gl-pin { position: relative; }
+.glass-sec.on .gl-pin { height: 620vh; }
+.gl-stick { position: relative; display: flex; flex-direction: column; padding-top: 4.6rem; }
+.glass-sec.on .gl-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.gl-orbs { position: absolute; inset: 0; pointer-events: none; }
+.gl-orbs i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(80px); opacity: .55;
+  translate: calc(var(--mx, 0) * 50px) calc(var(--p, 0) * -180px); animation: drift 22s ease-in-out infinite alternate; }
+.gl-orbs i:nth-child(1) { left: -12vmax; top: -10vmax; background: var(--signal); }
+.gl-orbs i:nth-child(2) { right: -14vmax; top: 6vh; background: var(--cobalt); animation-delay: -6s; opacity: .42; }
+.gl-orbs i:nth-child(3) { left: 30vw; bottom: -26vmax; background: #ffb703; animation-delay: -11s; opacity: .5; }
+.gl-orbs i:nth-child(4) { left: -10vmax; bottom: -16vmax; background: var(--forest); animation-delay: -3s; opacity: .36; }
+@keyframes drift { to { transform: translate3d(5vmax, -3vmax, 0) scale(1.15); } }
+.gl-ui { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; width: 100%; min-height: 0; }
+.glass-sec .sheet-head { margin-bottom: 1rem; padding-bottom: .8rem; }
+.glass-sec .sheet-head h2 { font-size: clamp(2rem, 4.2vw, 3.6rem); }
+.gl-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2rem; align-items: center; }
+.gl-index { display: grid; gap: .25rem; align-content: center; }
+.gl-index button { width: 100%; display: flex; align-items: center; gap: .8rem; padding: .5rem .8rem; border-radius: 12px; text-align: left; font-size: .92rem; color: var(--ink-2); border: 1px solid transparent; transition: background .3s, color .3s, border-color .3s, transform .4s var(--ease); }
+.gl-index button b { color: var(--ink-3); font-weight: 400; transition: color .3s; }
+.gl-index button:hover { background: rgba(255,255,255,.4); color: var(--ink); }
+.gl-index button.on { background: rgba(255,255,255,.62); border-color: rgba(255,255,255,.9); color: var(--ink); transform: translateX(8px); box-shadow: 0 10px 24px -12px rgba(18,17,14,.35); backdrop-filter: blur(10px); }
+.gl-index button.on b { color: var(--signal); }
+.gl-view { position: relative; height: min(62vh, 500px); perspective: 1700px; perspective-origin: 40% 40%; }
+.gl-stage { position: absolute; inset: 0; transform-style: preserve-3d; cursor: grab; touch-action: pan-y; will-change: transform; }
+.gl-stage.grab { cursor: grabbing; }
+
+.gl-card {
+  --c: var(--signal);
+  position: relative; width: min(570px, 92%); margin: 0 0 1.4rem; padding: 1.5rem 1.7rem 1.8rem; border-radius: 28px; overflow: hidden;
+  background: linear-gradient(140deg, rgba(255,255,255,.62), rgba(255,255,255,.16) 60%, rgba(255,255,255,.34));
+  backdrop-filter: blur(22px) saturate(1.7); -webkit-backdrop-filter: blur(22px) saturate(1.7);
+  border: 1px solid rgba(255,255,255,.78);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -22px 50px rgba(255,255,255,.14), 0 34px 60px -24px rgba(18,17,14,.38), 0 3px 0 rgba(18,17,14,.05);
+}
+.gl-card[data-c="cobalt"] { --c: var(--cobalt); } .gl-card[data-c="forest"] { --c: var(--forest); } .gl-card[data-c="gold"] { --c: #d99a00; }
+.gl-index button[data-c="cobalt"].on b { color: var(--cobalt); } .gl-index button[data-c="forest"].on b { color: var(--forest); } .gl-index button[data-c="gold"].on b { color: #d99a00; }
+.glass-sec.on .gl-card { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); will-change: transform, opacity; }
+.gl-card::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--c); opacity: .85; }
+.gl-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--sx, 28%) var(--sy, 0%), rgba(255,255,255,.75), transparent 46%); opacity: 0; transition: opacity .4s; mix-blend-mode: soft-light; }
+.gl-card.front::after { opacity: .9; }
+.gl-dots { display: flex; gap: .4rem; margin-bottom: 1rem; }
+.gl-dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(18,17,14,.14); box-shadow: inset 0 1px 1px rgba(255,255,255,.8); }
+.gl-dots i:first-child { background: var(--c); }
+.gl-no { color: var(--ink-3); margin-bottom: .4rem; }
+.gl-card h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 4.2vw, 3.3rem); line-height: 1; letter-spacing: -.02em; margin-bottom: 1.2rem; }
+.gl-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.gl-chips span { font-size: .93rem; padding: .38rem .9rem; border-radius: 99px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 6px 14px -8px rgba(18,17,14,.3), inset 0 1px 0 #fff; transition: background .3s, color .3s, transform .4s var(--ease); animation: bobchip 5s ease-in-out infinite; animation-delay: calc(var(--i) * -.55s); }
+@keyframes bobchip { 50% { translate: 0 -3px; } }
+.gl-card.front .gl-chips span:hover { background: var(--c); color: #fff; border-color: var(--c); transform: translateY(-4px) scale(1.06); }
+.gl-hint { color: var(--ink-3); text-align: right; padding: .4rem 0 3.2rem; }
+@media (max-width: 900px) {
+  .gl-body { grid-template-columns: 1fr; gap: .8rem; }
+  .gl-index { order: 2; display: flex; overflow-x: auto; gap: .3rem; padding-bottom: .3rem; scrollbar-width: none; }
+  .gl-index button { width: auto; white-space: nowrap; padding: .4rem .8rem; font-size: .8rem; }
+  .gl-index button b { display: none; }
+  .gl-index button.on { transform: none; }
+  .gl-view { height: min(54vh, 440px); }
+  .gl-card { padding: 1.2rem 1.2rem 1.5rem; }
+  .gl-hint { display: none; }
+}
+
+/* v4.1 glass legibility: back cards keep only their glass edge + a muted title */
+.glass-sec.on .gl-card:not(.front) .gl-chips { opacity: 0; transition: opacity .35s; }
+.glass-sec.on .gl-card:not(.front) h3 { opacity: .35; }
+.glass-sec.on .gl-card.front { backdrop-filter: blur(30px) saturate(1.8); -webkit-backdrop-filter: blur(30px) saturate(1.8); }
+.glass-sec.on .gl-card .gl-chips { transition: opacity .35s; }

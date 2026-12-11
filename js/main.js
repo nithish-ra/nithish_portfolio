@@ -282,7 +282,7 @@ $$('.sticker').forEach(el => {
 /* ─── torn paper edges on coloured sections ─── */
 (function tornEdges() {
   let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  $$('.sheet.alt, .sheet.dark, .machine, .tear-top, .contact').forEach(sec => {
+  $$('.sheet.alt, .sheet.dark, .machine, .glass-sec, .tear-top, .contact').forEach(sec => {
     const d = document.createElement('div'); d.className = 'tear'; d.setAttribute('aria-hidden', 'true');
     d.style.background = getComputedStyle(sec).backgroundColor;
     const pts = ['0% 100%']; for (let x = 0; x <= 100.01; x += 1.4) pts.push(`${x.toFixed(1)}% ${Math.round(rnd() * 75)}%`); pts.push('100% 100%');
@@ -305,6 +305,13 @@ $$('.sticker').forEach(el => {
     if (!fx) return; const r = host.getBoundingClientRect();
     fx.burst(r.left + r.width / 2, r.top + r.height * .72, { n: 12, speed: 6, angle: -Math.PI / 2, spread: 2, size: 3, g: .22 });
   } })).catch(err => { console.warn('[ball] disabled:', err); document.body.classList.add('no-webgl-ball'); });
+})();
+
+/* ─── glass deck for the stack (lazy) ─── */
+(function glassDeck() {
+  const pin = $('#gl-pin'); if (!pin) return;
+  import('./glassdeck.js').then(m => m.initGlassDeck({ section: $('#skills'), pin, stage: $('#gl-stage'), cards: $$('.gl-card'), buttons: $$('#gl-index button'), reduced }))
+    .catch(err => console.warn('[glassdeck] disabled:', err));
 })();
 
 /* ─── experience machine (lazy) ─── */
