@@ -105,7 +105,7 @@ function startReveals() {
 
 /* ─── scroll-linked: nav, progress, HUD, section spy ─── */
 (function scrollChrome() {
-  const nav = $('#nav'), prog = $('#progress'), hudSec = $('#hud-sec'), hudPos = $('#hud-pos');
+  const nav = $('#nav'), prog = $('#progress');
   const secs = $$('[data-sec]'), links = $$('.nav-links a');
   let ticking = false;
   function update() {
@@ -113,10 +113,8 @@ function startReveals() {
     const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? y / max : 0;
     nav.classList.toggle('scrolled', y > 30);
     prog.style.transform = `scaleX(${p})`;
-    hudPos.textContent = `Y ${pad(y, 4)} · ${pad(p * 100, 3)}%`;
     let cur = secs[0];
     secs.forEach(s => { if (s.getBoundingClientRect().top <= innerHeight * 0.4) cur = s; });
-    hudSec.textContent = `SEC ${cur.dataset.sec} · ${cur.dataset.name}`;
     links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id));
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
