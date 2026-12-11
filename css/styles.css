@@ -775,3 +775,12 @@ html:not(.js) .w > span { transform: none; }
 .tr-cap .tr-k { font-family: var(--sans, 'Inter Tight', sans-serif); font-weight: 800; font-size: clamp(1.9rem, 3.2vw, 2.7rem); letter-spacing: .04em; line-height: 1; margin-bottom: .6rem; color: var(--ink); }
 .tr-cap .tr-k b { font-weight: 800; color: var(--paper); background: var(--ink); padding: .05em .4em; margin-left: .3rem; font-size: .7em; vertical-align: .12em; }
 .tr-cap h4 { font-size: clamp(1.25rem, 1.9vw, 1.6rem); }
+
+/* grades: legible header + ring labels */
+.tr-gk { display: flex; align-items: baseline; flex-wrap: wrap; gap: .8rem; margin-bottom: 1.1rem; }
+.tr-gk span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); font-weight: 600; }
+.tr-gk b { font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 2.2vw, 1.9rem); color: var(--paper); letter-spacing: -.01em; }
+.ring { width: 150px; height: 150px; }
+.ring b { font-size: 2.9rem; padding-bottom: 1.3rem; }
+.ring b i { font-size: 1.25rem; margin-top: 2.7rem; }
+.ring em { bottom: 1.9rem; font-size: .78rem; font-weight: 600; letter-spacing: .12em; color: var(--paper); }
