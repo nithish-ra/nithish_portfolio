@@ -1,0 +1,238 @@
+/* ═══════════════════════════════════════════════════════
+   main.js — site behaviour. Vanilla ES modules, no framework.
+   Heavy parts (three.js hero, SVG diagrams) are lazy-imported
+   so a failure in one can never take the page down with it.
+   ═══════════════════════════════════════════════════════ */
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const root = document.documentElement;
+const pad = (n, l) => String(Math.round(n)).padStart(l, '0');
+
+/* ─── split headings into masked words ─── */
+function splitWords(el) {
+  el.setAttribute('aria-label', el.textContent.trim());
+  const counter = { n: 0 };
+  (function walk(node) {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(' '));
+          const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+          const i = document.createElement('span'); i.textContent = part; i.style.setProperty('--i', counter.n++);
+          w.appendChild(i); frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+  })(el);
+}
+$$('[data-split]').forEach(splitWords);
+
+/* stagger siblings that reveal together */
+$$('.certs, .roles, .bom, .shop-chips').forEach(g => $$('.rv', g).forEach((c, i) => c.style.setProperty('--d', (i % 4) * 0.08 + 's')));
+$$('.hero .rv').forEach((c, i) => c.style.setProperty('--d', 0.35 + i * 0.12 + 's'));
+
+/* ─── hero 3D (lazy) ─── */
+let heroReady = Promise.resolve();
+(function initHeroScene() {
+  const container = $('#hero-canvas');
+  const canWebGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
+  if (!canWebGL) { $('#hero').classList.add('no-webgl'); return; }
+  heroReady = import('./hero3d.js')
+    .then(m => m.initHero({ container, labelsEl: $('#hero-labels'), tipEl: $('#hero-tip'), chipsEl: $('#legend-chips'), reduced }))
+    .catch(err => { console.warn('[hero3d] disabled:', err); $('#hero').classList.add('no-webgl'); });
+})();
+
+/* ─── diagrams (lazy) ─── */
+import('./diagrams.js').then(m => m.initDiagrams(reduced)).catch(err => console.warn('[diagrams] disabled:', err));
+
+/* ─── boot sequence ─── */
+(function boot() {
+  const el = $('#boot'), bar = $('#boot-bar'), pct = $('#boot-pct'), msg = $('#boot-msg');
+  const seen = sessionStorage.getItem('nr-booted');
+  const total = reduced ? 0 : seen ? 350 : 1300;
+  const msgs = ['initialising graph', 'loading typefaces', 'wiring signals', 'ready'];
+  let done = false, start = performance.now();
+  const finish = () => {
+    if (done) return; done = true;
+    bar.style.width = '100%'; pct.textContent = '100';
+    el.classList.add('done'); root.classList.add('ready');
+    sessionStorage.setItem('nr-booted', '1');
+    startReveals(); setTimeout(() => el.remove(), 1400);
+  };
+  const ready = Promise.all([document.fonts ? document.fonts.ready : 0, heroReady]).catch(() => {});
+  (function tick(now) {
+    if (done) return;
+    const p = clamp((now - start) / Math.max(total, 1), 0, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    bar.style.width = e * 100 + '%'; pct.textContent = pad(e * 100, 3);
+    msg.textContent = msgs[Math.min(msgs.length - 1, Math.floor(e * msgs.length))];
+    if (p < 1) requestAnimationFrame(tick); else ready.then(finish);
+  })(start);
+  setTimeout(finish, 5000);   // never trap the visitor behind the loader
+})();
+
+/* ─── reveal on scroll ─── */
+let revealsStarted = false;
+function startReveals() {
+  if (revealsStarted) return; revealsStarted = true;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  $$('.rv, [data-split]').forEach(n => io.observe(n));
+
+  const co = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; co.unobserve(e.target);
+    const to = parseFloat(e.target.dataset.count), dec = +e.target.dataset.dec || 0, dur = 1500, t0 = performance.now();
+    if (reduced) return;
+    (function step(now) { const p = clamp((now - t0) / dur, 0, 1); e.target.textContent = (to * (1 - Math.pow(1 - p, 4))).toFixed(dec); if (p < 1) requestAnimationFrame(step); else e.target.textContent = to.toFixed(dec); })(t0);
+  }), { threshold: 0.6 });
+  $$('[data-count]').forEach(n => { if (!reduced) n.textContent = (0).toFixed(+n.dataset.dec || 0); co.observe(n); });
+}
+
+/* ─── scroll-linked: nav, progress, HUD, section spy ─── */
+(function scrollChrome() {
+  const nav = $('#nav'), prog = $('#progress'), hudSec = $('#hud-sec'), hudPos = $('#hud-pos');
+  const secs = $$('[data-sec]'), links = $$('.nav-links a');
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? y / max : 0;
+    nav.classList.toggle('scrolled', y > 30);
+    prog.style.transform = `scaleX(${p})`;
+    hudPos.textContent = `Y ${pad(y, 4)} · ${pad(p * 100, 3)}%`;
+    let cur = secs[0];
+    secs.forEach(s => { if (s.getBoundingClientRect().top <= innerHeight * 0.4) cur = s; });
+    hudSec.textContent = `SEC ${cur.dataset.sec} · ${cur.dataset.name}`;
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id));
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update); update();
+})();
+
+/* ─── mobile nav ─── */
+(function mobileNav() {
+  const b = $('#burger'), m = $('#mobile-nav');
+  const set = open => { b.classList.toggle('open', open); m.classList.toggle('open', open); b.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; };
+  b.addEventListener('click', () => set(!m.classList.contains('open')));
+  $$('a', m).forEach(a => a.addEventListener('click', () => set(false)));
+})();
+
+/* ─── clock (Chennai) ─── */
+(function clock() {
+  const el = $('#clock');
+  const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+  const tick = () => { el.textContent = fmt.format(new Date()) + ' IST'; };
+  tick(); setInterval(tick, 20000);
+})();
+
+/* ─── cursor, magnetic buttons, tilt ─── */
+if (finePointer && !reduced) {
+  const cur = $('#cursor'), lab = $('#cursor-label');
+  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
+  addEventListener('pointerdown', () => cur.classList.add('press'));
+  addEventListener('pointerup', () => cur.classList.remove('press'));
+  (function follow() { cx += (x - cx) * .2; cy += (y - cy) * .2; cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(follow); })();
+
+  const labelFor = t => {
+    if (t.closest('.cert')) return 'view';
+    if (t.closest('a[href^="mailto"], .mail')) return 'mail';
+    if (t.closest('#copy-mail')) return 'copy';
+    if (t.closest('a[target=_blank]')) return 'open';
+    if (t.closest('.btn, .nav-cta, a, button')) return 'go';
+    return '';
+  };
+  document.addEventListener('pointerover', e => {
+    const l = labelFor(e.target);
+    cur.classList.toggle('link', !!l); lab.textContent = l;
+  });
+
+  $$('[data-magnetic]').forEach(m => {
+    m.addEventListener('pointermove', e => {
+      const r = m.getBoundingClientRect();
+      m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`;
+    });
+    m.addEventListener('pointerleave', () => { m.style.transform = ''; });
+  });
+
+  const tilt = (n, max) => {
+    n.addEventListener('pointermove', e => {
+      const r = n.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      n.style.transform = `perspective(900px) rotateY(${px * max}deg) rotateX(${-py * max}deg) translateZ(0)`;
+    });
+    n.addEventListener('pointerleave', () => { n.style.transform = ''; });
+  };
+  $$('.cert').forEach(c => tilt(c, 9));
+  $$('.plate-frame').forEach(c => tilt(c, 7));
+}
+
+/* ─── certificate lightbox ─── */
+(function lightbox() {
+  const lb = $('#lightbox'), img = $('#lightbox-img');
+  const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
+  $$('.cert').forEach(c => c.addEventListener('click', () => { img.src = c.dataset.full; lb.classList.add('open'); document.body.style.overflow = 'hidden'; }));
+  lb.addEventListener('click', e => { if (e.target !== img) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+})();
+
+/* ─── copy email ─── */
+$('#copy-mail').addEventListener('click', async () => {
+  const label = $('#copy-label'), mail = 'nithish2370014@ssn.edu.in';
+  try { await navigator.clipboard.writeText(mail); } catch {
+    const t = document.createElement('textarea'); t.value = mail; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+  }
+  label.textContent = 'Copied ✓'; setTimeout(() => { label.textContent = 'Copy email'; }, 1800);
+});
+
+/* ─── command palette (Ctrl/⌘ K  or  /) ─── */
+(function palette() {
+  const box = $('#palette'), input = $('#palette-input'), list = $('#palette-list');
+  const go = id => () => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); };
+  const open = url => () => window.open(url, '_blank', 'noopener');
+  const cmds = [
+    { t: 'Profile',            k: 'Go to',  run: go('about') },
+    { t: 'Experience log',     k: 'Go to',  run: go('experience') },
+    { t: 'Systems / projects', k: 'Go to',  run: go('projects') },
+    { t: 'Stack',              k: 'Go to',  run: go('skills') },
+    { t: 'Certifications',     k: 'Go to',  run: go('credentials') },
+    { t: 'Cricket & campus',   k: 'Go to',  run: go('beyond') },
+    { t: 'Contact',            k: 'Go to',  run: go('contact') },
+    { t: 'Copy email address', k: 'Action', run: () => $('#copy-mail').click() },
+    { t: 'Open GitHub',        k: 'Link',   run: open('https://github.com/nithish-ra') },
+    { t: 'Open LinkedIn',      k: 'Link',   run: open('https://www.linkedin.com/in/nithish-ra/') },
+    { t: 'Open LeetCode',      k: 'Link',   run: open('https://leetcode.com/u/nithish_ra_1906/') },
+    { t: 'SupeRR Selector demo', k: 'Link', run: open('https://nithish-ra.github.io/reliable-under-pressure') },
+  ];
+  let shown = [], sel = 0;
+  const render = () => {
+    const q = input.value.trim().toLowerCase();
+    shown = cmds.filter(c => !q || (c.t + ' ' + c.k).toLowerCase().includes(q));
+    sel = clamp(sel, 0, Math.max(0, shown.length - 1));
+    list.innerHTML = shown.length ? shown.map((c, i) => `<li class="${i === sel ? 'sel' : ''}" data-i="${i}"><span>${c.t}</span><small>${c.k}</small></li>`).join('') : '<li class="none">No match</li>';
+  };
+  const show = () => { box.hidden = false; input.value = ''; sel = 0; render(); input.focus(); };
+  const hide = () => { box.hidden = true; };
+  const run = i => { const c = shown[i]; if (!c) return; hide(); setTimeout(c.run, 60); };
+  $('#palette-open').addEventListener('click', show);
+  box.addEventListener('click', e => { if (e.target === box) hide(); });
+  list.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) run(+li.dataset.i); });
+  list.addEventListener('pointermove', e => { const li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== sel) { sel = +li.dataset.i; render(); } });
+  input.addEventListener('input', () => { sel = 0; render(); });
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); box.hidden ? show() : hide(); return; }
+    if (e.key === '/' && box.hidden && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); show(); return; }
+    if (box.hidden) return;
+    if (e.key === 'Escape') hide();
+    else if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % Math.max(1, shown.length); render(); }
+    else if (e.key === 'ArrowUp')   { e.preventDefault(); sel = (sel - 1 + shown.length) % Math.max(1, shown.length); render(); }
+    else if (e.key === 'Enter')     { e.preventDefault(); run(sel); }
+  });
+})();
+
+/* ─── for the curious ─── */
+console.log('%cNithish Ra%c  — hand-built, vanilla JS + three.js.\nHiring? nithish2370014@ssn.edu.in', 'font:italic 20px Georgia;color:#ff4a1c', 'font:12px monospace;color:#555');

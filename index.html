@@ -2,714 +2,416 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Nithish Ra — Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-  <link rel="icon" type="image/svg+xml" href="logo.png"/>
-  <link rel="stylesheet" href="styles.css"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nithish Ra — AI &amp; Systems Engineer</title>
+  <meta name="description" content="Nithish Ra — Integrated M.Tech CSE student building LLM/RAG applications, multi-agent workflows, backend systems and security tooling. Chennai, India." />
+  <meta name="theme-color" content="#f1eee6" />
+  <meta property="og:title" content="Nithish Ra — AI & Systems Engineer" />
+  <meta property="og:description" content="LLM/RAG apps, multi-agent workflows, backend systems and security tooling." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-<!-- ═══════════ NAV ═══════════ -->
-<nav id="navbar">
-  <a href="#hero" class="nav-logo">
-    <img src="logo.png" alt="NRA logo" class="nav-logo-mark"/>
-    <span class="nav-logo-text">Nithish Ra</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#certifications">Certs</a></li>
-    <li><a href="#activities">Activities</a></li>
-    <li><a href="#achievements">Achievements</a></li>
-  </ul>
-  <div class="nav-right">
-    <a href="mailto:nithish2370014@ssn.edu.in" class="nav-cta">Contact</a>
-    <button class="nav-burger" id="nav-burger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+<!-- boot / loader -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <div class="boot-mark">NR<span>.</span></div>
+    <div class="boot-line"><i id="boot-bar"></i></div>
+    <div class="boot-meta"><span id="boot-msg">initialising graph</span><span id="boot-pct">000</span></div>
   </div>
-</nav>
-
-<!-- mobile drawer -->
-<div class="nav-mobile" id="nav-mobile">
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#certifications">Certifications</a></li>
-    <li><a href="#activities">Activities</a></li>
-    <li><a href="#achievements">Achievements</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
 </div>
 
-<!-- ═══════════ HERO ═══════════ -->
-<section id="hero">
-  <div class="hero-orb hero-orb-1"></div>
-  <div class="hero-orb hero-orb-2"></div>
-  <div class="container">
-    <div class="hero-inner">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
 
-      <!-- text -->
-      <div>
-        <p class="hero-eyebrow">
-          <span class="eyebrow-dot"></span>
-          Available for opportunities
-        </p>
-        <h1>
-          <span class="first">Nithish</span>
-          <span class="last">Ra</span>
-        </h1>
-        <p class="hero-role">Software Developer &amp; AI Researcher &nbsp;·&nbsp; Chennai, TN</p>
-        <p class="hero-desc">Motivated software developer with strong foundations in algorithms, machine learning, image processing, cybersecurity, and modern web technologies — building full-stack applications and intelligent systems.</p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn-primary"><i class="fa-solid fa-code"></i> View Projects</a>
-          <a href="mailto:nithish2370014@ssn.edu.in" class="btn-ghost"><i class="fa-regular fa-envelope"></i> Get in Touch</a>
-        </div>
-        <div class="hero-socials">
-          <a href="https://github.com/nithish-ra" target="_blank" class="hero-social" title="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/nithish-ra/" target="_blank" class="hero-social" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://leetcode.com/u/nithish_ra_1906/" target="_blank" class="hero-social" title="LeetCode"><i class="fa-solid fa-code"></i></a>
-          <a href="https://github.com/nithish-ra/certificates" target="_blank" class="hero-social" title="Certificates"><i class="fa-solid fa-certificate"></i></a>
-        </div>
-        <div class="hero-stats">
-          <div>
-            <div class="stat-val">8.607</div>
-            <div class="stat-label">CGPA</div>
-          </div>
-          <div>
-            <div class="stat-val">3</div>
-            <div class="stat-label">Internships</div>
-          </div>
-          <div>
-            <div class="stat-val">4</div>
-            <div class="stat-label">Projects</div>
-          </div>
-          <div>
-            <div class="stat-val">Top 1%</div>
-            <div class="stat-label">NPTEL Cyber</div>
-          </div>
-        </div>
+<!-- HUD -->
+<div class="hud" aria-hidden="true">
+  <span id="hud-sec">SEC 00 · HERO</span>
+  <span id="hud-pos">Y 0000 · 000%</span>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#hero" class="nav-brand" data-cursor="top">
+    <span class="nav-mark">NR<i>.</i></span>
+    <span class="nav-name">Nithish Ra</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#about"><b>01</b>Profile</a>
+    <a href="#experience"><b>02</b>Log</a>
+    <a href="#projects"><b>03</b>Systems</a>
+    <a href="#skills"><b>04</b>Stack</a>
+    <a href="#credentials"><b>05</b>Proof</a>
+    <a href="#beyond"><b>06</b>Beyond</a>
+  </nav>
+  <div class="nav-right">
+    <span class="nav-clock" id="clock" title="Local time in Chennai">--:-- IST</span>
+    <button class="kbd-btn" id="palette-open" aria-label="Open command palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+    <a href="#contact" class="nav-cta" data-magnetic>Contact</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#about">Profile</a><a href="#experience">Log</a><a href="#projects">Systems</a>
+  <a href="#skills">Stack</a><a href="#credentials">Proof</a><a href="#beyond">Beyond</a><a href="#contact">Contact</a>
+</div>
+
+<main>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" data-sec="00" data-name="HERO">
+  <div class="hero-canvas" id="hero-canvas" aria-hidden="true"></div>
+  <div class="hero-labels" id="hero-labels" aria-hidden="true"></div>
+  <div class="hero-tip" id="hero-tip" aria-hidden="true"></div>
+  <div class="grid-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <div class="hero-inner">
+    <p class="hero-kicker mono rv"><span class="dot"></span> Open to internships &amp; full-time roles — 2027</p>
+
+    <h1 class="hero-name" aria-label="Nithish Ra">
+      <span class="line"><span class="ln">Nithish <em>Ra</em><sup class="mono">/ AI &amp; systems</sup></span></span>
+    </h1>
+
+    <p class="hero-sum rv">
+      4th-year Integrated M.Tech CSE student building <b>LLM/RAG applications</b>, <b>multi-agent workflows</b> and <b>backend systems</b> — with research roots in security and exposure to kernel-level and RTOS work.
+    </p>
+
+    <div class="hero-cta rv">
+      <a href="#projects" class="btn btn-solid" data-magnetic><span>See the systems</span><i>↓</i></a>
+      <a href="mailto:nithish2370014@ssn.edu.in" class="btn btn-line" data-magnetic><span>Say hello</span><i>↗</i></a>
+    </div>
+
+    <div class="hero-foot rv">
+      <dl class="spec">
+        <div><dt>CGPA</dt><dd data-count="8.607" data-dec="3">8.607</dd></div>
+        <div><dt>Internships</dt><dd data-count="4">4</dd></div>
+        <div><dt>Systems shipped</dt><dd data-count="4">4</dd></div>
+        <div><dt>NPTEL Cyber</dt><dd>Top 1%</dd></div>
+      </dl>
+      <div class="legend" id="legend" aria-label="Stack graph legend">
+        <span class="legend-title mono">Live graph of my stack — hover a cluster</span>
+        <div class="legend-chips" id="legend-chips"></div>
       </div>
-
-      <!-- photo -->
-      <div class="hero-photo-wrap">
-        <div class="photo-ring">
-          <div class="photo-ring-inner">
-            <img src="photo.webp" alt="Nithish Ra" class="hero-photo"/>
-          </div>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
 
-<!-- ═══════════ ABOUT ═══════════ -->
-<section id="about">
-  <div class="container">
-    <p class="section-label fade-up">Who I Am</p>
-    <h2 class="section-title fade-up">Building at the <em>intersection</em><br/>of AI &amp; Engineering</h2>
+<!-- ticker -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-row"><div class="ticker-track">
+    <span>LLMs</span><span>RAG</span><span>Multi-Agent Systems</span><span>LangGraph</span><span>FastAPI</span><span>Neo4j</span><span>Kafka</span><span>Spark</span><span>Spring Boot</span><span>React</span><span>Kubernetes</span><span>Cryptography</span>
+    <span>LLMs</span><span>RAG</span><span>Multi-Agent Systems</span><span>LangGraph</span><span>FastAPI</span><span>Neo4j</span><span>Kafka</span><span>Spark</span><span>Spring Boot</span><span>React</span><span>Kubernetes</span><span>Cryptography</span>
+  </div></div>
+  <div class="ticker-row rev"><div class="ticker-track">
+    <span>Bayesian Knowledge Tracing</span><span>Static Analysis</span><span>Dynamic Analysis</span><span>OpenCV</span><span>Distributed Systems</span><span>Operating Systems</span><span>n8n</span><span>React Flow</span><span>PySpark</span><span>Redis</span><span>ChromaDB</span>
+    <span>Bayesian Knowledge Tracing</span><span>Static Analysis</span><span>Dynamic Analysis</span><span>OpenCV</span><span>Distributed Systems</span><span>Operating Systems</span><span>n8n</span><span>React Flow</span><span>PySpark</span><span>Redis</span><span>ChromaDB</span>
+  </div></div>
+</div>
+
+<!-- ═════════ 01 PROFILE ═════════ -->
+<section class="sheet" id="about" data-sec="01" data-name="PROFILE">
+  <div class="wrap">
+    <header class="sheet-head">
+      <span class="sheet-no mono">01</span>
+      <h2 data-split>Engineer first, <em>researcher</em> by habit.</h2>
+      <span class="sheet-meta mono">SHEET 01 / 06 &nbsp;·&nbsp; PROFILE</span>
+    </header>
+
     <div class="about-grid">
-      <div class="about-text fade-up">
-        <p>I'm a <strong>4th-year Integrated M.Tech student</strong> at SSN College of Engineering, Chennai, pursuing Computer Science Engineering with a CGPA of 8.52. My work spans full-stack development, machine learning pipelines, cybersecurity research, and conversational AI systems.</p>
-        <p>I've interned at <strong>DriveThruData LLP</strong> building AI voice agents, conducted research at <strong>IIITDM</strong> on HPC and security, and worked with an Ed-Tech startup on digital operations and content workflows.</p>
-        <p>Beyond code, I'm a committed cricketer — <strong>Captain of the SSN College Cricket Team</strong> and a former Tamil Nadu representative across U-12 to U-19 age groups. Leadership on the field translates directly to how I approach team projects and pressure situations.</p>
-        <div class="about-highlights">
-          <div class="highlight-row"><i class="fa-solid fa-location-dot"></i> Chennai, Tamil Nadu, India</div>
-          <div class="highlight-row"><i class="fa-solid fa-envelope"></i> nithish2370014@ssn.edu.in</div>
-          <div class="highlight-row"><i class="fa-solid fa-phone"></i> +91 9344991313</div>
-          <div class="highlight-row"><i class="fa-brands fa-github"></i> github.com/nithish-ra</div>
+      <figure class="plate rv" id="plate">
+        <div class="plate-frame">
+          <img src="photo.webp" alt="Portrait of Nithish Ra" width="480" height="600" loading="lazy" />
+          <span class="plate-corner tl"></span><span class="plate-corner tr"></span><span class="plate-corner bl"></span><span class="plate-corner br"></span>
         </div>
-      </div>
-      <div>
-        <div class="interest-grid animated-tiles">
-          <div class="int-tile"><i class="fa-solid fa-bolt"></i> Machine Learning</div>
-          <div class="int-tile"><i class="fa-solid fa-lock"></i> Cybersecurity</div>
-          <div class="int-tile"><i class="fa-solid fa-eye"></i> Image Processing</div>
-          <div class="int-tile"><i class="fa-solid fa-globe"></i> Web Development</div>
-          <div class="int-tile"><i class="fa-solid fa-microchip"></i> AI / Voice Agents</div>
-          <div class="int-tile"><i class="fa-solid fa-chart-column"></i> Big Data Pipelines</div>
-          <div class="int-tile"><i class="fa-solid fa-server"></i> Distributed Systems</div>
-          <div class="int-tile"><i class="fa-solid fa-baseball-bat-ball"></i> Cricket &amp; Leadership</div>
-        </div>
+        <figcaption class="mono"><span>FIG. 00</span> N. RA — SSN COLLEGE OF ENGINEERING, CHENNAI</figcaption>
+      </figure>
+
+      <div class="about-body">
+        <p class="lead rv">I build things that have to <em>work under load</em> — LLM pipelines that stay grounded, backends that stay up, and security tools that find what humans miss.</p>
+        <p class="rv">I'm in the fourth year of the <b>Integrated M.Tech (CSE)</b> at SSN College of Engineering. Over four internships I've shipped Gemini-powered healthcare voice agents and multi-agent clinical triage assistants, built a Java vulnerability parser from scratch with PhD scholars at IIITDM, and I'm now building full-stack applications and AI-powered automation workflows at Infineo.</p>
+        <p class="rv">Off the keyboard I'm a wicketkeeper-batsman — captain of the SSN College team and a former Tamil Nadu representative from U-12 to U-19. Reading a game under pressure turns out to be good practice for debugging a production system.</p>
+
+        <dl class="facts rv">
+          <div><dt>Base</dt><dd>Chennai, Tamil Nadu, IN</dd></div>
+          <div><dt>Degree</dt><dd>Integrated M.Tech CSE · 2023–2028</dd></div>
+          <div><dt>Focus</dt><dd>LLM / RAG · Agents · Backend · Security</dd></div>
+          <div><dt>Contact</dt><dd><a href="mailto:nithish2370014@ssn.edu.in">nithish2370014@ssn.edu.in</a></dd></div>
+        </dl>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ EDUCATION ═══════════ -->
-<section id="education">
-  <div class="container">
-    <p class="section-label fade-up">Academic</p>
-    <h2 class="section-title fade-up"><em>Education</em> Timeline</h2>
-    <div class="edu-timeline">
+<!-- ═════════ 02 EXPERIENCE ═════════ -->
+<section class="sheet alt" id="experience" data-sec="02" data-name="EXPERIENCE LOG">
+  <div class="wrap">
+    <header class="sheet-head">
+      <span class="sheet-no mono">02</span>
+      <h2 data-split>The commit <em>history</em>.</h2>
+      <span class="sheet-meta mono">SHEET 02 / 06 &nbsp;·&nbsp; EXPERIENCE</span>
+    </header>
 
-      <!-- SSN -->
-      <div class="edu-tl-item current fade-up">
-        <div class="edu-tl-dot"></div>
-        <div class="edu-tl-card">
-          <div class="edu-tl-header">
-            <div>
-              <div class="edu-tl-school">SSN College of Engineering</div>
-              <div class="edu-tl-degree">Integrated M.Tech (5-Year) · Computer Science &amp; Engineering</div>
-            </div>
-            <span class="edu-tl-period"><i class="fa-regular fa-calendar"></i> 2023 – 2028</span>
-          </div>
-          <div class="edu-tl-meta">
-            <span class="edu-tag">CGPA: 8.52</span>
-            <span class="edu-tag current-badge">4th Year · Semester 7</span>
-            <span class="edu-tag gold">Networks Club</span>
-            <span class="edu-tag gold">Cricket Team Captain</span>
-          </div>
-          <div class="edu-progress">
-            <div class="edu-prog-label">
-              <span>Year 4 of 5</span>
-              <span>80%</span>
-            </div>
-            <div class="edu-prog-track">
-              <div class="edu-prog-fill" data-width="80%"></div>
-            </div>
-          </div>
+    <div class="log">
+      <article class="commit head rv">
+        <div class="commit-ref mono"><b>HEAD</b><span>12/2026 — present</span></div>
+        <div class="commit-body">
+          <h3>Full-Stack Developer &amp; Automation Intern</h3>
+          <p class="org">Infineo</p>
+          <ul>
+            <li>Building full-stack applications and AI-powered automation workflows, wiring frontend, backend services and APIs together to streamline business processes.</li>
+          </ul>
+          <div class="tags"><span>Full-stack</span><span>Automation</span><span>APIs</span><span>AI workflows</span></div>
         </div>
-      </div>
+      </article>
 
-      <!-- DAV -->
-      <div class="edu-tl-item fade-up">
-        <div class="edu-tl-dot"></div>
-        <div class="edu-tl-card">
-          <div class="edu-tl-header">
-            <div>
-              <div class="edu-tl-school">DAV Public School, Chennai</div>
-              <div class="edu-tl-degree">Higher Secondary Education · Science Stream</div>
-            </div>
-            <span class="edu-tl-period"><i class="fa-regular fa-calendar"></i> Graduated 2023</span>
-          </div>
-          <div class="edu-tl-meta">
-            <span class="edu-tag">Grade 12: 94%</span>
-            <span class="edu-tag">Grade 10: 93%</span>
-            <span class="edu-tag gold">Student of the Class</span>
-            <span class="edu-tag gold">Cricket Team Captain</span>
-          </div>
+      <article class="commit rv">
+        <div class="commit-ref mono"><b>HEAD~1</b><span>05/2026 — 07/2026</span></div>
+        <div class="commit-body">
+          <h3>AI Software Engineer Trainee Intern</h3>
+          <p class="org">DriveThruData LLP · Chennai</p>
+          <ul>
+            <li>Developed <b>Gemini-powered healthcare voice agents</b> and multi-agent clinical triage and discharge assistants using React, Python and RAG.</li>
+            <li>Built appointment automation and visual workflows with <b>n8n</b> and <b>React Flow</b>; explored Text-to-SQL and LLM applications using LangChain and vector databases.</li>
+          </ul>
+          <div class="tags"><span>Gemini</span><span>RAG</span><span>Multi-agent</span><span>React</span><span>Python</span><span>n8n</span><span>LangChain</span></div>
         </div>
-      </div>
+      </article>
 
+      <article class="commit rv">
+        <div class="commit-ref mono"><b>HEAD~2</b><span>05/2025 — 07/2025</span></div>
+        <div class="commit-body">
+          <h3>Research Intern</h3>
+          <p class="org">IIITDM Kancheepuram · Chennai</p>
+          <ul>
+            <li>Contributed to research in <b>high-performance computing and cybersecurity</b> through benchmarking, literature reviews and prototyping.</li>
+            <li>Built a <b>Java-based vulnerability parser from scratch</b> and collaborated with PhD scholars on real-world security problems.</li>
+          </ul>
+          <div class="tags"><span>HPC</span><span>Cybersecurity</span><span>Java</span><span>Benchmarking</span></div>
+        </div>
+      </article>
+
+      <article class="commit rv">
+        <div class="commit-ref mono"><b>HEAD~3</b><span>11/2023 — 12/2024</span></div>
+        <div class="commit-body">
+          <h3>Intern</h3>
+          <p class="org">Learning Room (Ed-Tech) · Chennai</p>
+          <ul>
+            <li>Supported startup operations, digital marketing, content creation, poster design and creative workflows using Canva.</li>
+          </ul>
+          <div class="tags"><span>Operations</span><span>Content</span><span>Canva</span></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ EXPERIENCE ═══════════ -->
-<section id="experience">
-  <div class="container">
-    <p class="section-label fade-up">Career</p>
-    <h2 class="section-title fade-up">Work <em>Experience</em></h2>
-    <div class="timeline">
+<!-- ═════════ 03 SYSTEMS ═════════ -->
+<section class="sheet" id="projects" data-sec="03" data-name="SYSTEMS">
+  <div class="wrap">
+    <header class="sheet-head">
+      <span class="sheet-no mono">03</span>
+      <h2 data-split>Systems I've <em>designed</em>.</h2>
+      <span class="sheet-meta mono">SHEET 03 / 06 &nbsp;·&nbsp; PROJECTS</span>
+    </header>
 
-      <div class="tl-item fade-up">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-header">
-            <div>
-              <div class="tl-role">AI Software Engineer Trainee Intern</div>
-              <div class="tl-company">DriveThruData LLP · Chennai</div>
-            </div>
-            <span class="tl-period"><i class="fa-regular fa-calendar"></i> 05/2026 – 07/2026</span>
-          </div>
-          <p class="tl-desc">Worked on AI-based voice appointment booking agents and automation workflows using <strong style="color:var(--text)">Gemini API &amp; Gradio</strong>. Built and tested scalable intelligent agent prototypes integrating real-time conversational interaction pipelines.</p>
-          <div class="project-tags" style="margin-top:.85rem">
-            <span class="tag">Gemini API</span>
-            <span class="tag">Gradio</span>
-            <span class="tag">Conversational AI</span>
-            <span class="tag green">Voice Agents</span>
-          </div>
-        </div>
+    <article class="system rv">
+      <div class="system-text">
+        <p class="mono system-idx">SYS-01 · AI / EDTECH</p>
+        <h3>CogniTwin</h3>
+        <p class="system-sub">Explainable AI learner modelling</p>
+        <p>A persistent learner-modelling system. Knowledge Dependency Graphs capture how concepts rely on each other; Bayesian Knowledge Tracing estimates mastery; and a root-cause engine traces a wrong answer back to the misconception behind it — not just the topic it landed on.</p>
+        <div class="tags"><span>FastAPI</span><span>PostgreSQL</span><span>Neo4j</span><span>Redis</span><span>ChromaDB</span><span>LangGraph</span></div>
       </div>
+      <figure class="fig" data-diagram="cognitwin" data-label="FIG. 03.1 — COGNITWIN / DATA FLOW"></figure>
+    </article>
 
-      <div class="tl-item fade-up">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-header">
-            <div>
-              <div class="tl-role">Research Intern</div>
-              <div class="tl-company">IIITDM Kancheepuram · Chennai</div>
-            </div>
-            <span class="tl-period"><i class="fa-regular fa-calendar"></i> 05/2025 – 07/2025</span>
-          </div>
-          <p class="tl-desc">Contributed to research in <strong style="color:var(--text)">high-performance computing and cybersecurity</strong> — benchmarking, literature review, and prototyping. Built a Java-based vulnerability parser from scratch and collaborated with PhD scholars on real-world security problems.</p>
-          <div class="project-tags" style="margin-top:.85rem">
-            <span class="tag">HPC</span>
-            <span class="tag">Cybersecurity</span>
-            <span class="tag">Java</span>
-            <span class="tag rose">Vulnerability Analysis</span>
-          </div>
-        </div>
+    <article class="system flip rv">
+      <div class="system-text">
+        <p class="mono system-idx">SYS-02 · SECURITY</p>
+        <h3>Java Vulnerability Detection</h3>
+        <p class="system-sub">Static &amp; dynamic analysis</p>
+        <p>A Java security tool that fuses two views of the same code: static parsing of the source, and dynamic analysis of what it actually does at runtime — then suggests secure fixes for what it finds. Grew out of the parser I wrote at IIITDM.</p>
+        <div class="tags"><span>Java</span><span>Static analysis</span><span>Dynamic analysis</span><span>Secure fixes</span></div>
       </div>
+      <figure class="fig" data-diagram="vuln" data-label="FIG. 03.2 — ANALYSIS PIPELINE"></figure>
+    </article>
 
-      <div class="tl-item fade-up">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-header">
-            <div>
-              <div class="tl-role">Intern</div>
-              <div class="tl-company">Learning Room (Ed-Tech) · Chennai</div>
-            </div>
-            <span class="tl-period"><i class="fa-regular fa-calendar"></i> 11/2023 – 12/2024</span>
-          </div>
-          <p class="tl-desc">Supported startup operations, digital marketing, poster design, content creation, and real-time coordination tasks. Participated in idea innovation, design thinking sessions, and Canva-based creative workflows.</p>
-          <div class="project-tags" style="margin-top:.85rem">
-            <span class="tag gold">Digital Marketing</span>
-            <span class="tag gold">Content Creation</span>
-            <span class="tag">Design Thinking</span>
-            <span class="tag">Canva</span>
-          </div>
-        </div>
+    <article class="system rv">
+      <div class="system-text">
+        <p class="mono system-idx">SYS-03 · BIG DATA</p>
+        <h3>Flight Delay Prediction</h3>
+        <p class="system-sub">Real-time ML streaming pipeline</p>
+        <p>Events stream through Kafka, Spark scores them with an ML model, MongoDB stores the results and a Streamlit dashboard tracks live predictions as they land.</p>
+        <div class="tags"><span>Kafka</span><span>Spark</span><span>MongoDB</span><span>Streamlit</span><span>Scikit-learn</span></div>
       </div>
+      <figure class="fig" data-diagram="flight" data-label="FIG. 03.3 — STREAMING TOPOLOGY"></figure>
+    </article>
 
+    <article class="system flip rv">
+      <div class="system-text">
+        <p class="mono system-idx">SYS-04 · COMPUTER VISION</p>
+        <h3>Vehicle &amp; Weather Detection</h3>
+        <p class="system-sub">ML + image processing</p>
+        <p>A classical image-processing pipeline — Gaussian blur, thresholding, segmentation and ROI extraction — feeding ML classifiers that label vehicles and weather conditions.</p>
+        <div class="tags"><span>OpenCV</span><span>Python</span><span>Scikit-learn</span><span>Segmentation</span></div>
+      </div>
+      <figure class="fig" data-diagram="vision" data-label="FIG. 03.4 — VISION PIPELINE"></figure>
+    </article>
+
+    <article class="hack rv">
+      <div class="hack-badge mono">HACKATHON</div>
+      <div class="hack-main">
+        <h3>SupeRR Selector <em>S2</em> — Reliable Under Pressure</h3>
+        <p>A data-driven rating system for T20 cricket that scores player <b>reliability</b> and models <b>win probability</b> — where my two obsessions, cricket and data, finally met.</p>
+      </div>
+      <div class="hack-links">
+        <a href="https://github.com/nithish-ra/reliable-under-pressure" target="_blank" rel="noopener" class="btn btn-line" data-magnetic><span>Source</span><i>↗</i></a>
+        <a href="https://nithish-ra.github.io/reliable-under-pressure" target="_blank" rel="noopener" class="btn btn-solid" data-magnetic><span>Live demo</span><i>↗</i></a>
+      </div>
+    </article>
+
+    <p class="also mono rv">Also built → <b>Lost &amp; Found Dashboard</b> (Vue.js · Spring Boot · REST) · earlier coursework &amp; lab builds on <a href="https://github.com/nithish-ra" target="_blank" rel="noopener">GitHub ↗</a></p>
+  </div>
+</section>
+
+<!-- ═════════ 04 STACK ═════════ -->
+<section class="sheet alt" id="skills" data-sec="04" data-name="STACK" >
+  <div class="wrap">
+    <header class="sheet-head">
+      <span class="sheet-no mono">04</span>
+      <h2 data-split>The <em>stack</em>, itemised.</h2>
+      <span class="sheet-meta mono">SHEET 04 / 06 &nbsp;·&nbsp; SKILLS</span>
+    </header>
+
+    <div class="bom" id="bom">
+      <div class="bom-row rv"><div class="bom-k mono"><b>01</b>Languages</div><div class="bom-v"><span>Python</span><span>Java</span><span>C</span><span>SQL</span><span>JavaScript</span></div></div>
+      <div class="bom-row rv"><div class="bom-k mono"><b>02</b>AI / ML</div><div class="bom-v"><span>LLMs</span><span>RAG</span><span>Multi-Agent Systems</span><span>LangGraph</span><span>LangChain</span><span>NLP</span><span>Deep Learning</span><span>CNNs</span><span>Machine Learning</span></div></div>
+      <div class="bom-row rv"><div class="bom-k mono"><b>03</b>Web &amp; Backend</div><div class="bom-v"><span>FastAPI</span><span>Spring Boot</span><span>Flask</span><span>React</span><span>Vue.js</span><span>REST APIs</span><span>HTML / CSS</span></div></div>
+      <div class="bom-row rv"><div class="bom-k mono"><b>04</b>Data &amp; Big Data</div><div class="bom-v"><span>Kafka</span><span>Spark / PySpark</span><span>Hadoop</span><span>MongoDB</span><span>Neo4j</span><span>Redis</span><span>Cassandra</span><span>MySQL</span><span>PostgreSQL</span><span>ChromaDB</span></div></div>
+      <div class="bom-row rv"><div class="bom-k mono"><b>05</b>Cloud &amp; DevOps</div><div class="bom-v"><span>Docker</span><span>Kubernetes</span><span>Microservices</span><span>Git</span><span>CI/CD</span></div></div>
+      <div class="bom-row rv"><div class="bom-k mono"><b>06</b>Security</div><div class="bom-v"><span>Cryptography</span><span>Data Security</span><span>Static &amp; Dynamic Analysis</span><span>Azure Cloud Security</span></div></div>
+      <div class="bom-row rv"><div class="bom-k mono"><b>07</b>Core CS</div><div class="bom-v"><span>DSA</span><span>OOP</span><span>Operating Systems</span><span>Computer Networks</span><span>Distributed Systems</span><span>IoT</span></div></div>
+      <div class="bom-row rv"><div class="bom-k mono"><b>08</b>Data &amp; Analytics</div><div class="bom-v"><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Scikit-learn</span><span>OpenCV</span><span>Feature Engineering</span><span>Statistical Analysis</span><span>Data Visualisation</span><span>Business Intelligence</span></div></div>
+      <div class="bom-row rv"><div class="bom-k mono"><b>09</b>Tools</div><div class="bom-v"><span>n8n</span><span>React Flow</span><span>Postman</span><span>Firebase</span><span>Canva</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ PROJECTS ═══════════ -->
-<section id="projects">
-  <div class="container">
-    <p class="section-label fade-up">Work</p>
-    <h2 class="section-title fade-up">Featured <em>Projects</em></h2>
-    <div class="projects-grid">
+<!-- ═════════ 05 CREDENTIALS ═════════ -->
+<section class="sheet" id="credentials" data-sec="05" data-name="PROOF">
+  <div class="wrap">
+    <header class="sheet-head">
+      <span class="sheet-no mono">05</span>
+      <h2 data-split>Receipts, <em>filed</em>.</h2>
+      <span class="sheet-meta mono">SHEET 05 / 06 &nbsp;·&nbsp; CERTIFICATIONS</span>
+    </header>
 
-      <div class="project-card fade-up">
-        <div class="project-num">01 / SECURITY</div>
-        <div class="project-name">Java Vulnerability Detection Tool</div>
-        <div class="project-subtitle">Static &amp; Dynamic Analysis</div>
-        <p class="project-desc">A Java security tool combining static parsing and dynamic runtime analysis to detect vulnerabilities and suggest secure code fixes. Built from scratch during the IIITDM research internship.</p>
-        <div class="project-tags">
-          <span class="tag">Java</span>
-          <span class="tag rose">Static Analysis</span>
-          <span class="tag rose">Dynamic Analysis</span>
-          <span class="tag">Cybersecurity</span>
-        </div>
+    <div class="certs">
+      <button class="cert rv" data-full="certs/cyber.jpg"><img src="certs/cyber.jpg" alt="NPTEL Cybersecurity Practitioner certificate" loading="lazy" /><span class="cert-cap"><b>NPTEL Cybersecurity Practitioner</b><i class="mono">Top 1%</i></span></button>
+      <button class="cert rv" data-full="certs/ai-mgmt.jpg"><img src="certs/ai-mgmt.jpg" alt="NPTEL AI for Management certificate" loading="lazy" /><span class="cert-cap"><b>NPTEL AI for Management</b><i class="mono">Top 5%</i></span></button>
+      <button class="cert rv" data-full="certs/Azure certificate.jpg"><img src="certs/Azure certificate.jpg" alt="Microsoft Azure Cloud Security certificate" loading="lazy" /><span class="cert-cap"><b>Microsoft Azure Cloud Security</b><i class="mono">Microsoft</i></span></button>
+      <button class="cert rv" data-full="certs/affective.jpg"><img src="certs/affective.jpg" alt="NPTEL Affective Computing certificate" loading="lazy" /><span class="cert-cap"><b>NPTEL Affective Computing</b><i class="mono">NPTEL</i></span></button>
+      <button class="cert rv" data-full="certs/flutter.jpg"><img src="certs/flutter.jpg" alt="Flutter App Development certificate" loading="lazy" /><span class="cert-cap"><b>Flutter App Development</b><i class="mono">Course</i></span></button>
+      <button class="cert rv" data-full="certs/iiitdm.jpg"><img src="certs/iiitdm.jpg" alt="IIITDM internship certificate" loading="lazy" /><span class="cert-cap"><b>Research Internship</b><i class="mono">IIITDM</i></span></button>
+      <button class="cert rv" data-full="certs/Drivethrudata completion letter.jpg"><img src="certs/drivethrucata.jpg" alt="DriveThruData completion letter" loading="lazy" /><span class="cert-cap"><b>AI Engineer Completion Letter</b><i class="mono">DriveThruData</i></span></button>
+      <button class="cert rv" data-full="certs/canva.jpg"><img src="certs/canva.jpg" alt="Canva editing certificate" loading="lazy" /><span class="cert-cap"><b>Canva Editing</b><i class="mono">Learning Room</i></span></button>
+    </div>
+
+    <div class="shop rv">
+      <p class="mono shop-title">ALSO COMPLETED</p>
+      <div class="shop-chips">
+        <span>NPTEL Responsible &amp; Safe AI</span>
+        <span>Big Stream 24</span><span>Web Development Capstone</span><span>Vibe Coding Bootcamp</span>
+        <span>Docker &amp; Kubernetes</span><span>NS-3 Network Simulator</span><span>UI/UX Design</span>
       </div>
-
-      <div class="project-card fade-up">
-        <div class="project-num">02 / ML + CV</div>
-        <div class="project-name">Vehicle &amp; Weather Detection</div>
-        <div class="project-subtitle">ML + Image Processing Pipeline</div>
-        <p class="project-desc">Full image-processing pipeline with Gaussian blur, thresholding, segmentation, ROI extraction, and ML classifiers for accurate vehicle and weather detection in varied real-world conditions.</p>
-        <div class="project-tags">
-          <span class="tag">OpenCV</span>
-          <span class="tag green">Scikit-Learn</span>
-          <span class="tag green">Image Processing</span>
-          <span class="tag">Python</span>
-        </div>
-      </div>
-
-      <div class="project-card fade-up">
-        <div class="project-num">03 / FULLSTACK</div>
-        <div class="project-name">Lost &amp; Found Dashboard</div>
-        <div class="project-subtitle">Vue.js + REST API</div>
-        <p class="project-desc">Dashboard for reporting and retrieving lost/found items with form validation, advanced search filters, REST APIs, and modular Vue.js UI components for a seamless user experience.</p>
-        <div class="project-tags">
-          <span class="tag">Vue.js</span>
-          <span class="tag">REST API</span>
-          <span class="tag">Spring Boot</span>
-          <span class="tag gold">UI/UX</span>
-        </div>
-      </div>
-
-      <div class="project-card fade-up">
-        <div class="project-num">04 / BIG DATA</div>
-        <div class="project-name">Flight Delay Prediction Pipeline</div>
-        <div class="project-subtitle">Real-Time ML Streaming</div>
-        <p class="project-desc">Real-time ML streaming pipeline using Kafka for ingestion, Spark for processing, MongoDB for storage, and Streamlit for a live prediction tracking dashboard with interactive visualizations.</p>
-        <div class="project-tags">
-          <span class="tag">Kafka</span>
-          <span class="tag green">Apache Spark</span>
-          <span class="tag">MongoDB</span>
-          <span class="tag green">Streamlit</span>
-        </div>
-      </div>
-
+      <a class="mono shop-link" href="https://github.com/nithish-ra/certificates" target="_blank" rel="noopener">All certificates on GitHub ↗</a>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ SKILLS ═══════════ -->
-<section id="skills">
-  <div class="container">
-    <p class="section-label fade-up">Toolkit</p>
-    <h2 class="section-title fade-up">Skills &amp; <em>Technologies</em></h2>
-    <div class="skills-grid">
+<!-- ═════════ 06 BEYOND ═════════ -->
+<section class="sheet alt" id="beyond" data-sec="06" data-name="BEYOND" >
+  <div class="wrap">
+    <header class="sheet-head">
+      <span class="sheet-no mono">06</span>
+      <h2 data-split>Beyond the <em>terminal</em>.</h2>
+      <span class="sheet-meta mono">SHEET 06 / 06 &nbsp;·&nbsp; CRICKET &amp; CAMPUS</span>
+    </header>
 
-      <div class="skill-group fade-up">
-        <div class="skill-group-icon cyan"><i class="fa-solid fa-code"></i></div>
-        <div class="skill-group-title">Programming</div>
-        <div class="skill-chips">
-          <span class="chip">Python</span><span class="chip">Java</span>
-          <span class="chip">C</span><span class="chip">SQL</span>
+    <div class="beyond-grid">
+      <div class="score rv">
+        <div class="score-head mono"><span>SCORECARD</span><span>WK-BAT · TAMIL NADU</span></div>
+        <div class="score-title">Tamil Nadu Cricket Representative</div>
+        <p class="score-sub">Primary wicketkeeper-batsman · TNCA League, 3rd Division</p>
+        <div class="score-row">
+          <div class="inn"><b>U-12</b><span class="mono">Tamil Nadu</span></div>
+          <div class="inn"><b>U-14</b><span class="mono">Tamil Nadu</span></div>
+          <div class="inn"><b>U-16</b><span class="mono">Tamil Nadu</span></div>
+          <div class="inn"><b>U-19</b><span class="mono">Tamil Nadu</span></div>
         </div>
+        <a class="mono score-link" href="https://youtu.be/eijEw3jorwg?si=a_zJuYBm0g139iBV" target="_blank" rel="noopener">Watch the interview ↗</a>
       </div>
 
-      <div class="skill-group fade-up">
-        <div class="skill-group-icon green"><i class="fa-solid fa-brain"></i></div>
-        <div class="skill-group-title">Machine Learning</div>
-        <div class="skill-chips">
-          <span class="chip">Scikit-Learn</span><span class="chip">XGBoost</span>
-          <span class="chip">Random Forest</span><span class="chip">SVM</span>
-          <span class="chip">KNN</span><span class="chip">PCA</span>
-          <span class="chip">AdaBoost</span><span class="chip">Gradient Boosting</span>
-        </div>
-      </div>
-
-      <div class="skill-group fade-up">
-        <div class="skill-group-icon rose"><i class="fa-solid fa-robot"></i></div>
-        <div class="skill-group-title">Deep Learning &amp; AI</div>
-        <div class="skill-chips">
-          <span class="chip">CycleGANs</span><span class="chip">CNN</span>
-          <span class="chip">NLP</span><span class="chip">Firebase</span>
-          <span class="chip">IoT</span><span class="chip">Gemini API</span>
-        </div>
-      </div>
-
-      <div class="skill-group fade-up">
-        <div class="skill-group-icon cyan"><i class="fa-solid fa-eye"></i></div>
-        <div class="skill-group-title">Image Processing</div>
-        <div class="skill-chips">
-          <span class="chip">OpenCV</span><span class="chip">Thresholding</span>
-          <span class="chip">Gaussian Blur</span><span class="chip">Segmentation</span>
-          <span class="chip">ROI Extraction</span><span class="chip">Feature Extraction</span>
-        </div>
-      </div>
-
-      <div class="skill-group fade-up">
-        <div class="skill-group-icon gold"><i class="fa-solid fa-globe"></i></div>
-        <div class="skill-group-title">Web Development</div>
-        <div class="skill-chips">
-          <span class="chip">Spring Boot</span><span class="chip">Vue.js</span>
-          <span class="chip">Flask</span><span class="chip">REST APIs</span>
-          <span class="chip">HTML/CSS/JS</span><span class="chip">Servlets</span>
-        </div>
-      </div>
-
-      <div class="skill-group fade-up">
-        <div class="skill-group-icon green"><i class="fa-solid fa-database"></i></div>
-        <div class="skill-group-title">Big Data &amp; Databases</div>
-        <div class="skill-chips">
-          <span class="chip">Kafka</span><span class="chip">Spark</span>
-          <span class="chip">Hadoop</span><span class="chip">MongoDB</span>
-          <span class="chip">Redis</span><span class="chip">Cassandra</span>
-          <span class="chip">Neo4j</span><span class="chip">MySQL</span>
-        </div>
-      </div>
-
-      <div class="skill-group fade-up">
-        <div class="skill-group-icon rose"><i class="fa-solid fa-shield-halved"></i></div>
-        <div class="skill-group-title">Core CS &amp; Security</div>
-        <div class="skill-chips">
-          <span class="chip">OS</span><span class="chip">Computer Networks</span>
-          <span class="chip">Distributed Systems</span><span class="chip">OOP</span>
-          <span class="chip">Algorithms</span><span class="chip">Data Structures</span>
-        </div>
-      </div>
-
-      <div class="skill-group fade-up">
-        <div class="skill-group-icon cyan"><i class="fa-solid fa-wrench"></i></div>
-        <div class="skill-group-title">Tools &amp; Libraries</div>
-        <div class="skill-chips">
-          <span class="chip">Git</span><span class="chip">Docker</span>
-          <span class="chip">Postman</span><span class="chip">Wireshark</span>
-          <span class="chip">NS-3</span><span class="chip">Pandas</span>
-          <span class="chip">NumPy</span><span class="chip">Matplotlib</span>
-        </div>
-      </div>
-
-      <div class="skill-group fade-up">
-        <div class="skill-group-icon gold"><i class="fa-solid fa-users"></i></div>
-        <div class="skill-group-title">Soft Skills</div>
-        <div class="skill-chips">
-          <span class="chip">Leadership</span><span class="chip">Teamwork</span>
-          <span class="chip">Communication</span><span class="chip">Time Management</span>
-          <span class="chip">Analytical Thinking</span>
-        </div>
-      </div>
-
+      <ul class="roles">
+        <li class="rv"><b>Captain</b><span>SSN College Cricket Team</span></li>
+        <li class="rv"><b>Captain</b><span>DAV Public School Cricket Team</span></li>
+        <li class="rv"><b>Member</b><span>SSN Networks Club</span></li>
+        <li class="rv"><b>Award</b><span>Student of the Class — DAV Public School</span></li>
+        <li class="rv"><b>Grades</b><span>12th: 94% · 10th: 93% — DAV Public School, Chennai</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ CERTIFICATIONS ═══════════ -->
-<section id="certifications">
-  <div class="container">
-    <p class="section-label fade-up">Learning</p>
-    <h2 class="section-title fade-up">Certifications &amp; <em>Workshops</em></h2>
-
-    <div class="cert-gallery">
-
-      <div class="cert-img-card fade-up" onclick="openLightbox('certs/cyber.jpg')">
-        <div class="cert-img-wrap">
-          <img src="certs/cyber.jpg" alt="NPTEL Cybersecurity Practitioner"/>
-        </div>
-        <div class="cert-img-label">
-          <div class="cert-img-name">NPTEL Cybersecurity Practitioner</div>
-          <div class="cert-img-meta">
-            <span class="cert-img-issuer">NPTEL · IIT</span>
-            <span class="cert-img-badge">Top 1%</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="cert-img-card fade-up" onclick="openLightbox('certs/ai-mgmt.jpg')">
-        <div class="cert-img-wrap">
-          <img src="certs/ai-mgmt.jpg" alt="NPTEL AI for Management"/>
-        </div>
-        <div class="cert-img-label">
-          <div class="cert-img-name">NPTEL AI for Management</div>
-          <div class="cert-img-meta">
-            <span class="cert-img-issuer">NPTEL · IIT</span>
-            <span class="cert-img-badge">Top 5%</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="cert-img-card fade-up" onclick="openLightbox('certs/affective.jpg')">
-        <div class="cert-img-wrap">
-          <img src="certs/affective.jpg" alt="NPTEL Affective Computing"/>
-        </div>
-        <div class="cert-img-label">
-          <div class="cert-img-name">NPTEL Affective Computing</div>
-          <div class="cert-img-meta">
-            <span class="cert-img-issuer">NPTEL · IIT</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="cert-img-card fade-up" onclick="openLightbox('certs/flutter.jpg')">
-        <div class="cert-img-wrap">
-          <img src="certs/flutter.jpg" alt="Flutter App Development"/>
-        </div>
-        <div class="cert-img-label">
-          <div class="cert-img-name">Flutter App Development</div>
-          <div class="cert-img-meta">
-            <span class="cert-img-issuer">Certified Course</span>
-            <span class="cert-img-badge green">Certified</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="cert-img-card fade-up" onclick="openLightbox('certs/iiitdm.jpg')">
-        <div class="cert-img-wrap">
-          <img src="certs/iiitdm.jpg" alt="IIITDM Internship Certificate"/>
-        </div>
-        <div class="cert-img-label">
-          <div class="cert-img-name">Internship Certificate</div>
-          <div class="cert-img-meta">
-            <span class="cert-img-issuer">IIITDM Kancheepuram</span>
-            <span class="cert-img-badge green">Research</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="cert-img-card fade-up" onclick="openLightbox('certs/canva.jpg')">
-        <div class="cert-img-wrap">
-          <img src="certs/canva.jpg" alt="Canva Internship Certificate"/>
-        </div>
-        <div class="cert-img-label">
-          <div class="cert-img-name">Canva Editing &amp; Tailoring</div>
-          <div class="cert-img-meta">
-            <span class="cert-img-issuer">Learning Room · Ed-Tech</span>
-            <span class="cert-img-badge green">Certified</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="cert-img-card fade-up" onclick="openLightbox('certs/Drivethrudata completion letter.jpg')">
-        <div class="cert-img-wrap">
-          <img src="certs/drivethrucata.jpg" alt="DriveThruData Completion Letter"/>
-        </div>
-        <div class="cert-img-label">
-          <div class="cert-img-name">AI Engineer Completion Letter</div>
-          <div class="cert-img-meta">
-            <span class="cert-img-issuer">DriveThruData LLP</span>
-            <span class="cert-img-badge green">Internship</span>
-          </div>
-        </div>
-      </div>
-
-  <div class="cert-img-card fade-up" onclick="openLightbox('certs/Azure certificate.jpg')">
-  <div class="cert-img-wrap">
-    <img src="certs/Azure certificate.jpg" alt="Microsoft Azure Certificate"/>
-  </div>
-  <div class="cert-img-label">
-    <div class="cert-img-name">Microsoft Azure Certificate</div>
-    <div class="cert-img-meta">
-      <span class="cert-img-issuer">Microsoft</span>
-      <span class="cert-img-badge green">Certification</span>
+<!-- ═════════ CONTACT ═════════ -->
+<section class="contact" id="contact" data-sec="07" data-name="CONTACT">
+  <div class="wrap">
+    <p class="mono contact-kicker rv">— END OF DRAWING SET · REV 2026.12</p>
+    <h2 class="contact-title" data-split>Let's build something <em>that holds up</em>.</h2>
+    <p class="contact-sub rv">Internships, research collaborations, full-time roles — if it involves AI, backend systems or security, I'd like to hear about it.</p>
+    <div class="contact-actions rv">
+      <a href="mailto:nithish2370014@ssn.edu.in" class="mail" data-magnetic><span>nithish2370014@ssn.edu.in</span><i>↗</i></a>
+      <button class="btn btn-line" id="copy-mail" data-magnetic><span id="copy-label">Copy email</span><i>⧉</i></button>
     </div>
+    <ul class="socials rv">
+      <li><a href="https://github.com/nithish-ra" target="_blank" rel="noopener">GitHub <i>↗</i></a></li>
+      <li><a href="https://www.linkedin.com/in/nithish-ra/" target="_blank" rel="noopener">LinkedIn <i>↗</i></a></li>
+      <li><a href="https://leetcode.com/u/nithish_ra_1906/" target="_blank" rel="noopener">LeetCode <i>↗</i></a></li>
+      <li><a href="tel:+919344991313">+91 93449 91313 <i>↗</i></a></li>
+    </ul>
   </div>
-  </div>
-
-      
+  <footer class="foot">
+    <div class="wrap foot-in mono">
+      <span>© 2026 Nithish Ra · Chennai, TN</span>
+      <span>Hand-built · vanilla JS · three.js · no frameworks</span>
+      <a href="#hero">Back to top ↑</a>
     </div>
-
-    <div class="workshops-wrap fade-up">
-      <h3>Workshops Attended</h3>
-      <div class="workshop-chips">
-        <span class="workshop-chip">Microsoft Azure Cloud Security</span>
-        <span class="workshop-chip">Big Stream 24</span>
-        <span class="workshop-chip">Web Development Capstone</span>
-        <span class="workshop-chip">Vibe Coding Bootcamp</span>
-        <span class="workshop-chip">Flutter App Development</span>
-        <span class="workshop-chip">Docker &amp; Kubernetes</span>
-        <span class="workshop-chip">NS-3 Network Simulator</span>
-        <span class="workshop-chip">UI/UX Design</span>
-      </div>
-    </div>
-  </div>
+  </footer>
 </section>
+
+</main>
 
 <!-- lightbox -->
-<div class="cert-lightbox" id="cert-lightbox" onclick="closeLightbox()">
-  <button class="cert-lightbox-close" onclick="closeLightbox()">✕</button>
-  <img id="lightbox-img" src="" alt="Certificate"/>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Certificate preview">
+  <button class="lightbox-x" id="lightbox-x" aria-label="Close">✕</button>
+  <img id="lightbox-img" src="" alt="Certificate" />
 </div>
 
-<!-- ═══════════ CLUB ACTIVITIES ═══════════ -->
-<section id="activities">
-  <div class="container">
-    <p class="section-label fade-up">Campus Life</p>
-    <h2 class="section-title fade-up">Club &amp; <em>Activities</em></h2>
-    <div class="activities-grid">
-
-      <div class="activity-card fade-up">
-        <div class="activity-card-icon blue"><i class="fa-solid fa-network-wired"></i></div>
-        <span class="activity-badge member">Member</span>
-        <div class="activity-title">SSN Networks Club</div>
-        <div class="activity-org">SSN College of Engineering · Chennai</div>
-        <p class="activity-desc">Active member of the Networks Club at SSN, participating in workshops, technical talks, and hands-on labs covering computer networking, protocols, and simulation tools like NS-3.</p>
-        <div class="activity-tags">
-          <span class="tag">Networking</span>
-          <span class="tag">NS-3</span>
-          <span class="tag">Wireshark</span>
-        </div>
-      </div>
-
-      <div class="activity-card fade-up">
-        <div class="activity-card-icon"><i class="fa-solid fa-baseball-bat-ball"></i></div>
-        <span class="activity-badge captain">Captain</span>
-        <div class="activity-title">SSN College Cricket Team</div>
-        <div class="activity-org">SSN College of Engineering · Chennai</div>
-        <p class="activity-desc">Captaining the college cricket team in inter-college tournaments. Responsible for team strategy, player coordination, and leading by example as the primary wicketkeeper-batsman.</p>
-        <div class="activity-tags">
-          <span class="tag gold">Leadership</span>
-          <span class="tag gold">Inter-College</span>
-          <span class="tag gold">Wicketkeeper</span>
-        </div>
-      </div>
-
-      <div class="activity-card fade-up">
-        <div class="activity-card-icon"><i class="fa-solid fa-trophy"></i></div>
-        <span class="activity-badge captain">Former Captain</span>
-        <div class="activity-title">DAV Public School Cricket Team</div>
-        <div class="activity-org">DAV Public School · Chennai</div>
-        <p class="activity-desc">Captained the school cricket team in inter-school competitions. Also represented Tamil Nadu across U-12 to U-19 age groups in the TNCA League 3rd Division — a standout career from a young age.</p>
-        <div class="activity-tags">
-          <span class="tag gold">Tamil Nadu Rep.</span>
-          <span class="tag gold">TNCA League</span>
-          <span class="tag gold">U-12 to U-19</span>
-        </div>
-      </div>
-
-    </div>
+<!-- command palette -->
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+  <div class="palette-box">
+    <div class="palette-top"><span class="mono">&gt;</span><input id="palette-input" type="text" placeholder="Jump to a section or run a command…" autocomplete="off" spellcheck="false" /><kbd>Esc</kbd></div>
+    <ul class="palette-list" id="palette-list"></ul>
+    <div class="palette-foot mono"><span>↑↓ navigate</span><span>↵ run</span><span>Ctrl K toggle</span></div>
   </div>
-</section>
+</div>
 
-<!-- ═══════════ ACHIEVEMENTS ═══════════ -->
-<section id="achievements">
-  <div class="container">
-    <p class="section-label fade-up">Recognition</p>
-    <h2 class="section-title fade-up">Achievements &amp; <em>Extracurriculars</em></h2>
-    <div class="achievements-grid jumping-cards">
-
-      <div class="achieve-card fade-up">
-        <div class="achieve-icon"><i class="fa-solid fa-trophy"></i></div>
-        <div>
-          <div class="achieve-title">Student of the Class Award</div>
-          <div class="achieve-desc">Awarded at DAV Public School, Chennai — recognizing academic excellence and leadership contributions throughout schooling.</div>
-        </div>
-      </div>
-
-      <div class="achieve-card fade-up">
-        <div class="achieve-icon"><i class="fa-solid fa-baseball-bat-ball"></i></div>
-        <div>
-          <div class="achieve-title">School &amp; College Cricket Team Captain</div>
-          <div class="achieve-desc">Captain of both DAV Public School and SSN College cricket teams — leading squads in competitive inter-college and inter-school fixtures.</div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="cricket-banner fade-up">
-      <div class="cricket-emoji"><i class="fa-solid fa-baseball-bat-ball"></i></div>
-      <div class="cricket-banner-text">
-        <h3 class="shimmer-title">Tamil Nadu Cricket Representative</h3>
-        <p>Primary Wicketkeeper-Batsman · TNCA League 3rd Division</p>
-        <div class="cricket-levels">
-          <span class="cricket-level">U-12</span>
-          <span class="cricket-level">U-14</span>
-          <span class="cricket-level">U-16</span>
-          <span class="cricket-level">U-19</span>
-          <span class="cricket-level">TNCA League</span>
-        </div>
-      </div>
-      <a href="https://youtu.be/eijEw3jorwg?si=a_zJuYBm0g139iBV" target="_blank" class="interview-link">
-        <i class="fa-brands fa-youtube"></i> Watch Interview
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ CONTACT ═══════════ -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-inner">
-      <p class="section-label fade-up" style="justify-content:center">Let's Connect</p>
-      <h2 class="section-title fade-up">Got an <em>opportunity</em>?<br/>Let's talk.</h2>
-      <p class="contact-sub fade-up">I'm open to internships, research collaborations, and full-time roles. Whether it's AI, backend systems, or data engineering — reach out and let's build something great.</p>
-      <a href="mailto:nithish2370014@ssn.edu.in" class="contact-email fade-up">
-        <i class="fa-regular fa-envelope"></i>
-        nithish2370014@ssn.edu.in
-      </a>
-      <div class="contact-socials fade-up">
-        <a href="https://github.com/nithish-ra" target="_blank" class="contact-social" title="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/nithish-ra/" target="_blank" class="contact-social" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://leetcode.com/u/nithish_ra_1906/" target="_blank" class="contact-social" title="LeetCode"><i class="fa-solid fa-code"></i></a>
-        <a href="tel:+919344991313" class="contact-social" title="Phone"><i class="fa-solid fa-phone"></i></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ FOOTER ═══════════ -->
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <a href="#hero" class="footer-brand">
-        <img src="logo.png" alt="NRA" class="footer-logo-mark"/>
-        <span class="footer-copy">© 2026 <span>Nithish Ra</span> · Chennai, TN</span>
-      </a>
-      <span class="footer-copy" style="font-size:.62rem">Built with precision &amp; purpose</span>
-    </div>
-  </div>
-</footer>
-
-<script src="script.js"></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
