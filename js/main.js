@@ -12,6 +12,16 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const root = document.documentElement;
 const pad = (n, l) => String(Math.round(n)).padStart(l, '0');
 
+const canWebGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
+
+/* ─── shared particle fx (sparks, confetti, SIX!) ─── */
+let fx = null;
+import('./fx.js').then(m => { fx = m.initFx(reduced); }).catch(err => console.warn('[fx] disabled:', err));
+document.addEventListener('pointerdown', e => {
+  if (!fx || e.target.closest('input, textarea, .palette, .lightbox, .sticker')) return;
+  fx.burst(e.clientX, e.clientY, { n: 9, speed: 4.2, size: 3, g: .12 });
+});
+
 /* ─── split headings into masked words ─── */
 function splitWords(el) {
   el.setAttribute('aria-label', el.textContent.trim());
@@ -42,10 +52,9 @@ $$('.hero .rv').forEach((c, i) => c.style.setProperty('--d', 0.35 + i * 0.12 + '
 let heroReady = Promise.resolve();
 (function initHeroScene() {
   const container = $('#hero-canvas');
-  const canWebGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
   if (!canWebGL) { $('#hero').classList.add('no-webgl'); return; }
   heroReady = import('./hero3d.js')
-    .then(m => m.initHero({ container, labelsEl: $('#hero-labels'), tipEl: $('#hero-tip'), chipsEl: $('#legend-chips'), reduced }))
+    .then(m => m.initHero({ container, labelsEl: $('#hero-labels'), tipEl: $('#hero-tip'), chipsEl: $('#legend-chips'), reduced, onBurst: (x, y) => fx && fx.burst(x, y, { n: 28, speed: 9, size: 5, g: .16 }) }))
     .catch(err => { console.warn('[hero3d] disabled:', err); $('#hero').classList.add('no-webgl'); });
 })();
 
@@ -203,6 +212,7 @@ $('#copy-mail').addEventListener('click', async () => {
     { t: 'Cricket & campus',   k: 'Go to',  run: go('beyond') },
     { t: 'Contact',            k: 'Go to',  run: go('contact') },
     { t: 'Copy email address', k: 'Action', run: () => $('#copy-mail').click() },
+    { t: 'Hit a six  (or just type “six”)', k: 'Easter egg', run: () => fx && fx.hitSix() },
     { t: 'Open GitHub',        k: 'Link',   run: open('https://github.com/nithish-ra') },
     { t: 'Open LinkedIn',      k: 'Link',   run: open('https://www.linkedin.com/in/nithish-ra/') },
     { t: 'Open LeetCode',      k: 'Link',   run: open('https://leetcode.com/u/nithish_ra_1906/') },
@@ -234,5 +244,72 @@ $('#copy-mail').addEventListener('click', async () => {
   });
 })();
 
+/* ─── hero name: letters hop when you touch them ─── */
+(function heroLetters() {
+  const ln = $('.hero-name .ln'); if (!ln) return;
+  (function walk(n) {
+    [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        [...c.textContent].forEach(ch => { if (ch === ' ') return f.appendChild(document.createTextNode(' ')); const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = ch; f.appendChild(sp); });
+        c.replaceWith(f);
+      } else if (c.nodeType === 1 && c.tagName !== 'SUP') walk(c);
+    });
+  })(ln);
+  ln.addEventListener('pointerover', e => {
+    const ch = e.target.closest('.ch'); if (!ch || ch.classList.contains('hop')) return;
+    ch.style.setProperty('--hr', (Math.random() * 26 - 13).toFixed(1) + 'deg'); ch.classList.add('hop');
+    ch.addEventListener('animationend', () => ch.classList.remove('hop'), { once: true });
+  });
+})();
+
+/* ─── draggable stickers (with a little swing) ─── */
+$$('.sticker').forEach(el => {
+  let tx = 0, ty = 0, sx = 0, sy = 0, lx = 0, vx = 0, rot = 0, down = false;
+  const base = parseFloat(getComputedStyle(el).getPropertyValue('--r')) || 0;
+  const apply = () => { el.style.transform = `translate(${tx}px, ${ty}px) rotate(${rot}deg)`; };
+  el.addEventListener('pointerdown', e => {
+    down = true; el.setPointerCapture(e.pointerId); el.classList.add('dragging'); el.style.transition = 'box-shadow .25s';
+    sx = e.clientX - tx; sy = e.clientY - ty; lx = e.clientX; rot = base;
+    const tick = () => { if (!down) return; vx *= .8; rot += (base + clamp(vx * 1.6, -32, 32) - rot) * .25; apply(); requestAnimationFrame(tick); }; tick();
+    if (fx) fx.burst(e.clientX, e.clientY, { n: 5, speed: 3, size: 2.5, g: .1 });
+  });
+  el.addEventListener('pointermove', e => { if (!down) return; tx = e.clientX - sx; ty = e.clientY - sy; vx = e.clientX - lx; lx = e.clientX; apply(); });
+  const end = () => { if (!down) return; down = false; el.classList.remove('dragging'); el.style.transition = 'transform .7s cubic-bezier(.34,1.56,.64,1), box-shadow .25s'; rot = base; apply(); };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+});
+
+/* ─── torn paper edges on coloured sections ─── */
+(function tornEdges() {
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  $$('.sheet.alt, .sheet.dark, .contact').forEach(sec => {
+    const d = document.createElement('div'); d.className = 'tear'; d.setAttribute('aria-hidden', 'true');
+    d.style.background = getComputedStyle(sec).backgroundColor;
+    const pts = ['0% 100%']; for (let x = 0; x <= 100.01; x += 1.4) pts.push(`${x.toFixed(1)}% ${Math.round(rnd() * 75)}%`); pts.push('100% 100%');
+    d.style.clipPath = `polygon(${pts.join(',')})`; sec.prepend(d);
+  });
+})();
+
+/* ─── cricket ball (lazy) ─── */
+(function ball() {
+  const host = $('#ball-canvas'); if (!host) return;
+  if (!canWebGL) { document.body.classList.add('no-webgl-ball'); return; }
+  import('./ball.js').then(m => m.initBall(host, { reduced, onBounce: () => {
+    if (!fx) return; const r = host.getBoundingClientRect();
+    fx.burst(r.left + r.width / 2, r.top + r.height * .72, { n: 12, speed: 6, angle: -Math.PI / 2, spread: 2, size: 3, g: .22 });
+  } })).catch(err => { console.warn('[ball] disabled:', err); document.body.classList.add('no-webgl-ball'); });
+})();
+
+/* ─── type "six" anywhere ─── */
+(function sixEgg() {
+  let buf = '';
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || /input|textarea/i.test(document.activeElement.tagName)) return;
+    if (e.key.length !== 1) return;
+    buf = (buf + e.key.toLowerCase()).slice(-3);
+    if (buf === 'six' && fx) { buf = ''; fx.hitSix(); }
+  });
+})();
+
 /* ─── for the curious ─── */
-console.log('%cNithish Ra%c  — hand-built, vanilla JS + three.js.\nHiring? nithish2370014@ssn.edu.in', 'font:italic 20px Georgia;color:#ff4a1c', 'font:12px monospace;color:#555');
+console.log('%cNithish Ra%c  — hand-built, vanilla JS + three.js.\nHiring? nithish2370014@ssn.edu.in', 'font:italic 20px Georgia;color:#ff3b1f', 'font:12px monospace;color:#555');

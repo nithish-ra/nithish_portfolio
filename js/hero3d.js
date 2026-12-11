@@ -10,7 +10,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 
 const CLUSTERS = [
-  { id: 'ai',   name: 'AI / ML',   color: '#ff4a1c', at: [-2.35,  0.55,  0.60],
+  { id: 'ai',   name: 'AI / ML',   color: '#ff3b1f', at: [-2.35,  0.55,  0.60],
     nodes: ['LLMs', 'RAG', 'Multi-Agent', 'LangGraph', 'LangChain', 'NLP', 'CNNs', 'Deep Learning', 'Scikit-learn', 'ChromaDB', 'Gemini', 'OpenCV'] },
   { id: 'data', name: 'Data',      color: '#2236ff', at: [ 2.30, -0.45,  0.40],
     nodes: ['Kafka', 'Spark', 'PySpark', 'Hadoop', 'MongoDB', 'Neo4j', 'Redis', 'Cassandra', 'PostgreSQL', 'MySQL'] },
@@ -36,7 +36,7 @@ const HUB_RING = [['ai', 'back'], ['back', 'data'], ['data', 'sec'], ['sec', 'co
 /* deterministic RNG so the graph looks the same every visit */
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
-export function initHero({ container, labelsEl, tipEl, chipsEl, reduced }) {
+export function initHero({ container, labelsEl, tipEl, chipsEl, reduced, onBurst }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
   container.appendChild(renderer.domElement);
@@ -66,6 +66,8 @@ export function initHero({ container, labelsEl, tipEl, chipsEl, reduced }) {
       byLabel.set(label, nodes.length); nodes.push(node);
     });
   });
+
+  nodes.forEach(n => { n.base = n.pos.clone(); n.off = new THREE.Vector3(); n.pulse = 0; });
 
   const edgeSet = new Set(), edges = []; // {a,b,cluster|-1}
   const adj = nodes.map(() => []);
@@ -154,7 +156,7 @@ export function initHero({ container, labelsEl, tipEl, chipsEl, reduced }) {
     const e = edges[Math.floor(rand() * edges.length)];
     return { from: e.a, to: e.b, t: rand(), v: .25 + rand() * .45 };
   });
-  for (let i = 0; i < SIG; i++) { tmp.set('#ff4a1c'); sCol.set([tmp.r, tmp.g, tmp.b], i * 3); }
+  for (let i = 0; i < SIG; i++) { tmp.set('#ff3b1f'); sCol.set([tmp.r, tmp.g, tmp.b], i * 3); }
   const sGeo = new THREE.BufferGeometry();
   sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
   sGeo.setAttribute('aColor',   new THREE.BufferAttribute(sCol, 3));
@@ -254,6 +256,47 @@ export function initHero({ container, labelsEl, tipEl, chipsEl, reduced }) {
     if (best >= 0) { const p = project(nodes[best].pos); tipEl.style.transform = `translate(${p.x}px, ${p.y}px)`; }
   }
 
+  /* ── cursor physics: nodes are pushed away from the pointer, then spring back ── */
+  const inv = new THREE.Quaternion(), tv = new THREE.Vector3();
+  let wasMoving = false;
+  function physics() {
+    inv.copy(world.quaternion).invert();
+    const k = (2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / H, R = 150;
+    let moving = false;
+    nodes.forEach(n => {
+      const p = project(n.pos), dx = p.x - mouse.px, dy = p.y - mouse.py, d = Math.hypot(dx, dy);
+      if (d < R && d > 0.5) {
+        const f = (1 - d / R) ** 2 * 34;
+        tv.set(dx / d * f * k, -dy / d * f * k, 0).applyQuaternion(inv).divideScalar(world.scale.x);
+        n.off.add(tv);
+        if (n.off.length() > 1.1) n.off.setLength(1.1);
+      }
+      n.off.multiplyScalar(0.9);
+      if (n.off.lengthSq() > 1e-5) { moving = true; n.pos.copy(n.base).add(n.off); } else if (n.off.lengthSq() > 0) { n.off.set(0, 0, 0); n.pos.copy(n.base); moving = true; }
+    });
+    if (moving || wasMoving) {
+      nodes.forEach((n, i) => posArr.set([n.pos.x, n.pos.y, n.pos.z], i * 3));
+      pGeo.attributes.position.needsUpdate = true;
+      edges.forEach((e, i) => { const a = nodes[e.a].pos, b = nodes[e.b].pos; lPos[i * 6] = a.x; lPos[i * 6 + 1] = a.y; lPos[i * 6 + 2] = a.z; lPos[i * 6 + 3] = b.x; lPos[i * 6 + 4] = b.y; lPos[i * 6 + 5] = b.z; });
+      lGeo.attributes.position.needsUpdate = true;
+    }
+    wasMoving = moving;
+    let pulsing = false;
+    nodes.forEach((n, i) => { if (n.pulse > 0.01) { n.pulse *= 0.92; sizeArr[i] = n.size * (1 + n.pulse * 1.6); pulsing = true; } else if (n.pulse) { n.pulse = 0; sizeArr[i] = n.size; pulsing = true; } });
+    if (pulsing) pGeo.attributes.aSize.needsUpdate = true;
+  }
+
+  /* ── click a node: it flashes and fires a burst of signals along its edges ── */
+  function burstAt(i) {
+    nodes[i].pulse = 1;
+    const nb = adj[i];
+    for (let s = 0; s < Math.min(SIG, 14); s++) { const g = sig[s]; g.from = i; g.to = nb[s % nb.length]; g.t = 0; g.v = 1.1 + Math.random() * .6; }
+    rot.auto += 0.9;                                  // a little spin of delight
+    if (onBurst) { const p = project(nodes[i].pos), r = container.getBoundingClientRect(); onBurst(r.left + p.x, r.top + p.y); }
+  }
+  const onDown = e => { if (hoverIdx >= 0 && visible && !e.target.closest('a, button, .sticker, input')) burstAt(hoverIdx); };
+  window.addEventListener('pointerdown', onDown);
+
   function loop(now) {
     if (!visible || document.hidden) return;
     raf = requestAnimationFrame(loop);
@@ -265,6 +308,7 @@ export function initHero({ container, labelsEl, tipEl, chipsEl, reduced }) {
     camera.position.z = 11.5 + scrollP * 3;
     container.style.opacity = String(1 - scrollP * .85);
     world.updateMatrixWorld(true);
+    if (!reduced) physics();
     renderer.render(scene, camera);
     updateOverlays();
   }
@@ -272,7 +316,7 @@ export function initHero({ container, labelsEl, tipEl, chipsEl, reduced }) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) { last = performance.now(); loop(last); } });
 
   return {
-    destroy() { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener('pointermove', onMove); window.removeEventListener('scroll', onScroll); renderer.dispose(); },
+    destroy() { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerdown', onDown); window.removeEventListener('scroll', onScroll); renderer.dispose(); },
     stats: { nodes: N, edges: edges.length },
   };
 }
