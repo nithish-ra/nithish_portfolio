@@ -157,6 +157,8 @@ if (finePointer && !reduced) {
     return '';
   };
   document.addEventListener('pointerover', e => {
+    cur.classList.toggle('on-red', !!e.target.closest('.contact'));
+    cur.classList.toggle('on-dark', !!e.target.closest('.sheet.dark, .machine'));
     const l = labelFor(e.target);
     cur.classList.toggle('link', !!l); lab.textContent = l;
   });
