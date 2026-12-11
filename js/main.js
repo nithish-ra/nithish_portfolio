@@ -178,6 +178,7 @@ if (finePointer && !reduced) {
   };
   $$('.cert').forEach(c => tilt(c, 9));
   $$('.plate-frame').forEach(c => tilt(c, 7));
+  $$('.tr[data-tilt]').forEach(c => tilt(c, 8));
 }
 
 /* ─── certificate lightbox ─── */
