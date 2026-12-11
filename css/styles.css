@@ -873,3 +873,15 @@ html:not(.js) .w > span { transform: none; }
 .gl-card.front .gl-chips span:hover { background: linear-gradient(180deg, #ffe58a, #ffb703); color: #1a1200; text-shadow: none; box-shadow: 0 0 24px rgba(255,201,51,1), 0 0 56px rgba(255,160,0,.8); }
 .gl-chips span { background: linear-gradient(180deg, #221d10, #060504); border: 0; color: #ffe08a; padding: .42rem .95rem;
   box-shadow: 0 0 0 1.5px #ffd54f, 0 0 0 3px rgba(255,255,255,.55), inset 0 1px 0 rgba(255,236,160,.45), inset 0 -8px 14px -8px rgba(255,170,0,.35), 0 0 18px 3px rgba(255,205,60,.85), 0 0 40px rgba(255,150,0,.55), 0 12px 18px -8px rgba(60,40,0,.65); }
+
+/* layer headings: gold highlighter sweep */
+.gl-card h3 {
+  display: table; position: relative; font-size: clamp(2.5rem, 4.9vw, 3.9rem); font-weight: 400; padding: 0 .22em .04em; margin: 0 0 1.3rem -.22em;
+  background: linear-gradient(100deg, rgba(255,205,60,.95), rgba(255,160,0,.9)) 0 78% / 0% 46% no-repeat;
+  transition: background-size .8s var(--ease) .15s;
+  text-shadow: 0 0 26px rgba(255,200,50,.5);
+}
+.gl-card.front h3 { background-size: 100% 46%; }
+.gl-card.front h3::after { content: ''; position: absolute; left: .22em; right: .22em; bottom: -.1em; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; animation: hunder .7s .6s var(--ease) forwards; }
+@keyframes hunder { to { transform: scaleX(1); } }
+.gl-no { display: inline-block; padding: .22rem .65rem; border-radius: 99px; background: var(--ink); color: #ffd86b !important; opacity: 1 !important; letter-spacing: .1em; box-shadow: 0 0 14px rgba(255,190,40,.55); margin-bottom: .9rem; }
