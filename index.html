@@ -223,14 +223,36 @@
 </section>
 
 <!-- ═════════ 03 SYSTEMS ═════════ -->
-<section class="sheet tear-top" id="projects" data-sec="03" data-name="SYSTEMS">
-  <div class="wrap">
+<section class="sheet tear-top devdesk" id="projects" data-sec="03" data-name="SYSTEMS">
+  <div class="dd-pin" id="dd-pin">
+    <div class="dd-stick">
+      <div class="dd-bg" aria-hidden="true"></div>
+      <div class="dd-canvas" id="dd-canvas" aria-hidden="true"></div>
+      <div class="wrap dd-ui">
+        <header class="sheet-head">
+      <span class="sheet-no mono">03</span>
+      <h2 data-split>Systems I've <em>designed</em>.</h2>
+      <span class="sheet-meta mono">SHEET 03 / 06 &nbsp;·&nbsp; PROJECTS</span>
+    </header>
+        <div class="dd-panels" id="dd-panels"></div>
+        <div class="dd-foot">
+          <ol class="dd-nav" id="dd-nav">
+            <li><button type="button"><b>01</b> CogniTwin</button></li>
+            <li><button type="button"><b>02</b> Vuln Detection</button></li>
+            <li><button type="button"><b>03</b> Flight Delay</button></li>
+            <li><button type="button"><b>04</b> Vision</button></li>
+          </ol>
+          <div class="dd-meta mono"><span id="dd-hud">PROJECT 01/04 · COGNITWIN</span><span class="dd-hint">scroll to compile the next one · drag to orbit · say hi to the duck</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap sys-flat" id="sys-flat">
     <header class="sheet-head">
       <span class="sheet-no mono">03</span>
       <h2 data-split>Systems I've <em>designed</em>.</h2>
       <span class="sheet-meta mono">SHEET 03 / 06 &nbsp;·&nbsp; PROJECTS</span>
     </header>
-
     <article class="system rv">
       <div class="system-text">
         <p class="mono system-idx">SYS-01 · AI / EDTECH</p>
@@ -241,8 +263,7 @@
       </div>
       <figure class="fig" data-diagram="cognitwin" data-label="FIG. 03.1 — COGNITWIN / DATA FLOW"></figure>
     </article>
-
-    <article class="system flip rv">
+<article class="system flip rv">
       <div class="system-text">
         <p class="mono system-idx">SYS-02 · SECURITY</p>
         <h3>Java Vulnerability Detection</h3>
@@ -252,8 +273,7 @@
       </div>
       <figure class="fig" data-diagram="vuln" data-label="FIG. 03.2 — ANALYSIS PIPELINE"></figure>
     </article>
-
-    <article class="system rv">
+<article class="system rv">
       <div class="system-text">
         <p class="mono system-idx">SYS-03 · BIG DATA</p>
         <h3>Flight Delay Prediction</h3>
@@ -263,8 +283,7 @@
       </div>
       <figure class="fig" data-diagram="flight" data-label="FIG. 03.3 — STREAMING TOPOLOGY"></figure>
     </article>
-
-    <article class="system flip rv">
+<article class="system flip rv">
       <div class="system-text">
         <p class="mono system-idx">SYS-04 · COMPUTER VISION</p>
         <h3>Vehicle &amp; Weather Detection</h3>
@@ -274,7 +293,8 @@
       </div>
       <figure class="fig" data-diagram="vision" data-label="FIG. 03.4 — VISION PIPELINE"></figure>
     </article>
-
+  </div>
+  <div class="wrap dd-after">
     <article class="hack rv">
       <div class="hack-badge mono">HACKATHON</div>
       <div class="hack-main">

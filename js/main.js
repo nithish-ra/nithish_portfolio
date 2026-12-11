@@ -323,6 +323,20 @@ $$('.sticker').forEach(el => {
     .catch(err => { console.warn('[machine] disabled:', err); $('#experience').classList.add('machine-flat'); });
 })();
 
+/* ─── projects: developer diorama ─── */
+(function devdesk() {
+  const wrap = $('#dd-pin'); if (!wrap || !canWebGL) return;
+  const box = $('#dd-panels'), sys = $$('#sys-flat .system');
+  const panels = sys.map((a, i) => {
+    const el = document.createElement('article'); el.className = 'dd-panel'; el.setAttribute('aria-hidden', 'true');
+    const idx = a.querySelector('.system-idx'), h3 = a.querySelector('h3'), sub = a.querySelector('.system-sub'), p = a.querySelector('.system-text > p:not(.system-idx):not(.system-sub)'), tags = a.querySelector('.tags');
+    el.innerHTML = `<span class="dd-num" aria-hidden="true">0${i + 1}</span><p class="mono dd-ref">${idx ? idx.innerHTML : ''}</p><h3>${h3 ? h3.innerHTML : ''}</h3><p class="dd-sub">${sub ? sub.innerHTML : ''}</p><p class="dd-desc">${p ? p.innerHTML : ''}</p>${tags ? tags.outerHTML : ''}`;
+    box.appendChild(el); return el;
+  });
+  import('./devdesk.js').then(m => { m.initDevDesk({ wrap, host: $('#dd-canvas'), panels, navBtns: $$('#dd-nav button'), hud: $('#dd-hud'), reduced }); $('#projects').classList.add('dd-on'); })
+    .catch(err => { console.warn('[devdesk] disabled:', err); box.innerHTML = ''; });
+})();
+
 /* ─── drag-to-reveal card ─── */
 (function reveal() {
   const box = $('#reveal'); if (!box) return;

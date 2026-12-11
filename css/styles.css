@@ -672,3 +672,46 @@ html:not(.js) .w > span { transform: none; }
 .glass-sec.on .gl-card:not(.front) h3 { opacity: .35; }
 .glass-sec.on .gl-card.front { backdrop-filter: blur(30px) saturate(1.8); -webkit-backdrop-filter: blur(30px) saturate(1.8); }
 .glass-sec.on .gl-card .gl-chips { transition: opacity .35s; }
+
+
+/* ═══════════════ v5 — the dev diorama (projects) ═══════════════ */
+.dd-pin { display: none; }
+.devdesk.dd-on .dd-pin { display: block; height: 560vh; position: relative; }
+.devdesk.dd-on .sys-flat { display: none; }
+.dd-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; padding-top: 4.6rem; }
+.dd-bg { position: absolute; inset: 0; background:
+    radial-gradient(ellipse 50% 55% at 66% 52%, rgba(255,255,255,.75), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 70% 105%, rgba(255,59,31,.12), transparent 60%); }
+.dd-bg::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(18,17,14,.16) 1px, transparent 1px); background-size: 22px 22px; mask-image: radial-gradient(ellipse at 66% 50%, #000, transparent 72%); -webkit-mask-image: radial-gradient(ellipse at 66% 50%, #000, transparent 72%); }
+.dd-canvas { position: absolute; inset: 0; cursor: grab; }
+.dd-ui { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; width: 100%; pointer-events: none; min-height: 0; }
+.devdesk .dd-ui .sheet-head { margin-bottom: 1rem; padding-bottom: .8rem; }
+.devdesk .dd-ui .sheet-head h2 { font-size: clamp(2rem, 4.2vw, 3.6rem); }
+.dd-panels { position: relative; width: min(430px, 100%); flex: 1; min-height: 320px; max-height: 64vh; }
+.dd-panel { position: absolute; left: 0; top: 0; right: 0; opacity: 0; transform: translateY(22px); transition: opacity .6s var(--ease), transform .8s var(--ease); pointer-events: none; }
+.dd-panel.on { opacity: 1; transform: none; pointer-events: auto; }
+.dd-num { position: absolute; right: 0; top: -1.6rem; font-family: var(--serif); font-size: 7rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(18,17,14,.22); pointer-events: none; }
+.dd-ref { color: var(--signal); margin-bottom: .7rem; }
+.dd-panel h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 3.1vw, 2.8rem); line-height: 1.05; letter-spacing: -.015em; }
+.dd-sub { color: var(--mute, #6b6759); margin: .35rem 0 .9rem; font-weight: 500; }
+.dd-desc { font-size: .98rem; line-height: 1.55; margin-bottom: 1rem; max-width: 40ch; }
+.dd-foot { margin-top: auto; padding-bottom: 3.2rem; pointer-events: auto; }
+.dd-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.dd-nav button { display: flex; align-items: center; gap: .6rem; padding: .5rem 1rem; border: 1px solid rgba(18,17,14,.35); border-radius: 99px; font-size: .85rem; background: rgba(247,245,239,.6); backdrop-filter: blur(6px); transition: background .3s, color .3s, border-color .3s; }
+.dd-nav button b { color: var(--signal); font-weight: 500; }
+.dd-nav button:hover { border-color: var(--ink); }
+.dd-nav button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.dd-meta { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: rgba(18,17,14,.55); font-size: .62rem; }
+.dd-meta #dd-hud { color: var(--signal); }
+.dd-after { padding-top: 4rem; }
+.devdesk:not(.dd-on) .dd-after { padding-top: 0; }
+@media (max-width: 900px) {
+  .dd-canvas { inset: 7.2rem 0 auto 0; height: 44vh; }
+  .dd-panels { flex: 0 0 auto; height: 320px; max-height: none; margin-top: auto; background: linear-gradient(rgba(241,238,230,0), var(--paper) 18%); padding-top: 1.6rem; width: 100%; }
+  .dd-num { font-size: 4.2rem; top: -.6rem; }
+  .dd-desc { font-size: .9rem; max-width: none; }
+  .dd-foot { margin-top: 0; padding-bottom: 1.2rem; }
+  .dd-nav button { padding: .4rem .7rem; font-size: .75rem; }
+  .dd-nav button b { display: none; }
+  .dd-hint { display: none; }
+}

@@ -11,7 +11,7 @@
 const H = 28;               // node height
 const NS = 'http://www.w3.org/2000/svg';
 
-const DIAGRAMS = {
+export const DIAGRAMS = {
   cognitwin: {
     nodes: [
       { id: 'ev',  label: 'learner events', x: 8,   y: 96,  w: 92, kind: 'io' },
