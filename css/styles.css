@@ -595,3 +595,10 @@ html:not(.js) .w > span { transform: none; }
 .rev-b li::before { content: ''; }
 .rev-b li::after { content: ' ◂'; }
 .rev-layer h3 { max-width: 12ch; }
+
+
+/* pixel-assembled portrait */
+.plate-frame { overflow: visible; }
+.plate-px { position: absolute; pointer-events: none; z-index: 2; filter: grayscale(.15) contrast(1.03); }
+.plate-corner { z-index: 3; }
+.plate.pixelated .plate-frame img { opacity: var(--img-o, 0); }

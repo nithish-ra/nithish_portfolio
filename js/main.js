@@ -290,6 +290,13 @@ $$('.sticker').forEach(el => {
   });
 })();
 
+/* ─── portrait assembles from pixels on scroll (lazy) ─── */
+(function pixelPlate() {
+  const plate = $('#plate'); if (!plate || reduced || !canWebGL) return;
+  const img = $('img', plate), frame = $('.plate-frame', plate);
+  import('./pixelplate.js').then(m => m.initPixelPlate({ plate, frame, img })).catch(err => { console.warn('[pixelplate] disabled:', err); plate.classList.remove('pixelated'); });
+})();
+
 /* ─── cricket ball (lazy) ─── */
 (function ball() {
   const host = $('#ball-canvas'); if (!host) return;

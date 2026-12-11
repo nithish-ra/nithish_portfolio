@@ -53,16 +53,44 @@ export function initBall(container, { reduced, onBounce } = {}) {
   });
   ball.add(stitch);
   ball.rotation.set(0.45, 0.4, 0.25);
+  const BX = 0.75; ball.position.x = BX;
+
+  /* ── the bat: willow blade (extruded, bevelled), splice, grip, maker's mark ── */
+  const wood = new THREE.MeshStandardMaterial({ color: 0xe2c595, roughness: 0.55, metalness: 0.02 });
+  const woodDark = new THREE.MeshStandardMaterial({ color: 0xc79f66, roughness: 0.6 });
+  const gripMat = new THREE.MeshStandardMaterial({ color: 0xd9260f, roughness: 0.85 });
+  const rubber = new THREE.MeshStandardMaterial({ color: 0x15120f, roughness: 0.9 });
+  const BH = 1.55, BW = 0.31;
+  const sh = new THREE.Shape();
+  sh.moveTo(-BW, 0); sh.lineTo(-BW, -BH + 0.14); sh.quadraticCurveTo(-BW, -BH, -BW + 0.14, -BH);
+  sh.lineTo(BW - 0.14, -BH); sh.quadraticCurveTo(BW, -BH, BW, -BH + 0.14); sh.lineTo(BW, 0); sh.lineTo(-BW, 0);
+  const blade = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 4, curveSegments: 10 }), wood);
+  blade.position.z = -0.05;
+  const batModel = new THREE.Group(); batModel.add(blade);
+  const spliceM = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.2, 0.34, 18), woodDark); spliceM.position.y = 0.17; batModel.add(spliceM);
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.058, 0.78, 16), rubber); handle.position.y = 0.34 + 0.39; batModel.add(handle);
+  const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.5, 16), gripMat); grip.position.y = 0.34 + 0.5; batModel.add(grip);
+  for (let i = 0; i < 6; i++) { const ring = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.008, 6, 20), rubber); ring.rotation.x = Math.PI / 2; ring.position.y = 0.34 + 0.3 + i * 0.08; batModel.add(ring); }
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.068, 14, 10), rubber); knob.position.y = 1.13; knob.scale.y = 0.6; batModel.add(knob);
+  const mark = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.46), new THREE.MeshStandardMaterial({ color: 0xd9260f, roughness: 0.7 }));
+  mark.position.set(0, -0.62, 0.101); batModel.add(mark);
+  const stripe = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.06), new THREE.MeshStandardMaterial({ color: 0xeee5cc, roughness: 0.8 }));
+  stripe.position.set(0, -0.62, 0.103); batModel.add(stripe);
+  batModel.position.y = -1.13;                       // pivot = the top of the handle, where the hands are
+  const bat = new THREE.Group(); bat.add(batModel); bat.scale.setScalar(0.95); bat.position.set(-2.05, 1.28, 0.15);
+  const REST_A = -0.14; bat.rotation.z = REST_A; scene.add(bat);
 
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2; shadow.position.y = FLOOR - R - 0.02; scene.add(shadow);
+  shadow.rotation.x = -Math.PI / 2; shadow.position.set(BX, FLOOR - R - 0.02, 0); scene.add(shadow);
 
   /* state */
+  let bx = BX, vbx = 0, swing = -1, hit = false, clock = 0;
   let y = reduced ? REST : 4, vy = 0, squash = 0, dropped = !!reduced, dragging = false, moved = 0, lx = 0, ly = 0, vxr = 0, vyr = 0;
   let visible = false, raf = 0, last = performance.now();
   const ax = new THREE.Vector3(1, 0, 0), ay = new THREE.Vector3(0, 1, 0);
 
   function bounce(power = 7.5) { vy = power; if (onBounce) onBounce(); }
+  function startSwing() { if (swing < 0) { swing = 0; hit = false; } }
   canvas.addEventListener('pointerdown', e => { dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; });
   canvas.addEventListener('pointermove', e => {
     if (!dragging) return;
@@ -70,7 +98,7 @@ export function initBall(container, { reduced, onBounce } = {}) {
     ball.rotateOnWorldAxis(ay, dx * 0.012); ball.rotateOnWorldAxis(ax, dy * 0.012);
     vxr = dx * 0.012; vyr = dy * 0.012;
   });
-  const up2 = () => { if (!dragging) return; dragging = false; canvas.style.cursor = ''; if (moved < 5) bounce(); };
+  const up2 = () => { if (!dragging) return; dragging = false; canvas.style.cursor = ''; if (moved < 5) startSwing(); };
   canvas.addEventListener('pointerup', up2); canvas.addEventListener('pointercancel', up2);
 
   function resize() {
@@ -85,6 +113,18 @@ export function initBall(container, { reduced, onBounce } = {}) {
     if (!visible || document.hidden) return;
     raf = requestAnimationFrame(loop);
     const dt = Math.min(0.04, (now - last) / 1000); last = now;
+
+    clock += dt;
+    if (swing >= 0) {                                   // wind-up → strike → follow-through
+      swing += dt / 0.95; const u = swing; let a;
+      if (u < 0.28) { const k = u / 0.28; a = REST_A + (-0.95 - REST_A) * (1 - (1 - k) * (1 - k)); }
+      else if (u < 0.46) { const k = (u - 0.28) / 0.18; a = -0.95 + (0.66 + 0.95) * k * k; }
+      else { const k = Math.min(1, (u - 0.46) / 0.54); a = 0.66 + (REST_A - 0.66) * (1 - Math.pow(1 - k, 3)); }
+      if (!hit && u >= 0.44) { hit = true; if (!reduced) { vy = 8.6; vbx = 4.6; vxr += 0.2; squash = 0.2; } if (onBounce) onBounce(); }
+      bat.rotation.z = a; if (swing >= 1) { swing = -1; bat.rotation.z = REST_A; }
+    } else bat.rotation.z = REST_A + (reduced ? 0 : Math.sin(clock * 1.3) * 0.025);
+    if (!reduced) { vbx += (-(bx - BX) * 16 - vbx * 3.2) * dt; bx += vbx * dt; }
+    ball.position.x = bx; shadow.position.x = bx;
 
     if (!dragging) {                                    // inertia + idle spin
       ball.rotateOnWorldAxis(ay, vxr + (reduced ? 0 : 0.0045)); ball.rotateOnWorldAxis(ax, vyr);
