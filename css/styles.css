@@ -715,3 +715,14 @@ html:not(.js) .w > span { transform: none; }
   .dd-nav button b { display: none; }
   .dd-hint { display: none; }
 }
+
+/* ═══════════════ v5.1 — keeper's reflex card (replaces reveal) ═══════════════ */
+.keeper { position: relative; flex: 1; min-height: 390px; background: var(--card); color: var(--ink); border: 1px solid var(--paper); box-shadow: 8px 8px 0 0 var(--signal); overflow: hidden; cursor: pointer; user-select: none; touch-action: manipulation; }
+.keeper canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kp-top, .kp-bot { position: absolute; left: 1.2rem; right: 1.2rem; display: flex; justify-content: space-between; gap: 1rem; font-size: .66rem; z-index: 2; pointer-events: none; }
+.kp-top { top: 1rem; opacity: .65; } .kp-top #kp-best { color: var(--signal); opacity: 1; }
+.kp-bot { bottom: 1rem; padding-top: .7rem; border-top: 1px solid rgba(18,17,14,.2); } .kp-bot #kp-map { color: var(--signal); }
+.kp-msg { position: absolute; left: 1.4rem; top: 3rem; max-width: 15rem; z-index: 2; pointer-events: none; transition: opacity .3s; }
+.kp-msg.off { opacity: 0; }
+.kp-msg b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1; letter-spacing: -.02em; margin-bottom: .5rem; }
+.kp-msg span { font-size: .85rem; opacity: .7; }

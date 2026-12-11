@@ -455,18 +455,11 @@
         <a class="mono score-link" href="https://youtu.be/eijEw3jorwg?si=a_zJuYBm0g139iBV" target="_blank" rel="noopener">Watch the interview ↗</a>
       </div>
 
-      <div class="reveal rv" id="reveal" style="--x:50%" tabindex="0" role="slider" aria-label="Reveal: on the field versus on the terminal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-        <div class="rev-layer rev-a">
-          <p class="mono rev-label">On the field</p>
-          <h3>Behind the stumps, <em>every ball counts.</em></h3>
-          <ul class="mono"><li>Wicketkeeper-batsman</li><li>Captain · school &amp; college</li><li>Tamil Nadu U-12 → U-19</li></ul>
-        </div>
-        <div class="rev-layer rev-b" aria-hidden="true">
-          <p class="mono rev-label">On the terminal</p>
-          <h3>Behind the API, <em>every request counts.</em></h3>
-          <ul class="mono"><li>LLM / RAG &amp; multi-agent apps</li><li>Backends &amp; automation</li><li>Security tooling</li></ul>
-        </div>
-        <div class="rev-handle" id="rev-handle"><span class="mono">drag</span></div>
+      <div class="keeper rv" id="keeper">
+        <canvas id="keeper-cv" aria-hidden="true"></canvas>
+        <div class="kp-top mono"><span>Keeper's reflex</span><span id="kp-best">best · —</span></div>
+        <div class="kp-msg" id="kp-msg"><b>Take the catch.</b><span>Click, tap or press Space the instant the ball hits the gloves.</span></div>
+        <div class="kp-bot mono"><span id="kp-map">Reads the bowler → reads the logs</span><span id="kp-count">0 caught</span></div>
       </div>
       </div>
 

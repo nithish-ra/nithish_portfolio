@@ -337,23 +337,69 @@ $$('.sticker').forEach(el => {
     .catch(err => { console.warn('[devdesk] disabled:', err); box.innerHTML = ''; });
 })();
 
-/* ─── drag-to-reveal card ─── */
-(function reveal() {
-  const box = $('#reveal'); if (!box) return;
-  let x = 50, drag = false;
-  const set = v => { x = clamp(v, 3, 97); box.style.setProperty('--x', x + '%'); box.setAttribute('aria-valuenow', Math.round(x)); };
-  const at = e => set((e.clientX - box.getBoundingClientRect().left) / box.offsetWidth * 100);
-  box.addEventListener('pointerdown', e => { drag = true; box.classList.add('drag'); box.setPointerCapture(e.pointerId); at(e); });
-  box.addEventListener('pointermove', e => { if (drag) at(e); });
-  const up = () => { drag = false; box.classList.remove('drag'); };
-  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
-  box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') set(x - 5); if (e.key === 'ArrowRight') set(x + 5); });
-  if (reduced) return;
-  new IntersectionObserver(([en], o) => {                 // one friendly nudge when it first appears
-    if (!en.isIntersecting) return; o.disconnect();
-    const t0 = performance.now();
-    (function nudge(now) { const p = (now - t0) / 1800; if (p >= 1 || drag) return set(drag ? x : 50); set(50 + Math.sin(p * Math.PI * 2) * 30 * (1 - p)); requestAnimationFrame(nudge); })(t0);
-  }, { threshold: .6 }).observe(box);
+/* ─── keeper's reflex mini-game ─── */
+(function keeper() {
+  const box = $('#keeper'), cv = $('#keeper-cv'); if (!box || !cv) return;
+  const g = cv.getContext('2d'), msg = $('#kp-msg'), bestEl = $('#kp-best'), mapEl = $('#kp-map'), cntEl = $('#kp-count');
+  const MAP = ['Reads the bowler → reads the logs', 'Quick hands → low-latency code', 'Stumping → catching bugs before they run', "Captain's calls → owning the architecture", 'Staying low → staying calm in prod'];
+  let W = 0, H = 0, state = 'idle', t0 = 0, D = 1.2, lane = 0, best = null, caught = 0, res = null, vis = false, raf = 0, lastMsg = 0;
+  const dpr = Math.min(devicePixelRatio, 2);
+  const size = () => { W = box.clientWidth; H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  new ResizeObserver(size).observe(box); size();
+  const say = (b, s) => { msg.innerHTML = `<b>${b}</b><span>${s}</span>`; };
+  function bowl() { state = 'bowling'; D = .85 + Math.random() * .75; lane = (Math.random() - .5) * .5; t0 = performance.now(); res = null; msg.classList.add('off'); }
+  function press() {
+    if (state === 'idle' || state === 'done') { bowl(); return; }
+    if (state !== 'bowling') return;
+    const err = ((performance.now() - t0) / 1000 - D) * 1000;
+    if (err < -260) { finish('Too early!', `${Math.round(-err)}ms before the ball — keep your hands patient.`, false, err); return; }
+    const a = Math.abs(err);
+    if (a < 70) finish('Perfect take!', `${Math.round(a)}ms off the ideal. Clean gloves.`, true, err);
+    else if (a < 160) finish('Good catch', `${Math.round(a)}ms ${err < 0 ? 'early' : 'late'} — safe hands.`, true, err);
+    else finish(err < 0 ? 'Fumbled early' : 'Late hands', `${Math.round(a)}ms ${err < 0 ? 'early' : 'late'}. Go again.`, false, err);
+  }
+  function finish(b, s, ok, err) {
+    state = 'done'; res = { ok, err, at: performance.now() };
+    if (ok) { caught++; cntEl.textContent = caught + ' caught'; const a = Math.abs(err); if (best === null || a < best) { best = a; bestEl.textContent = 'best · ' + Math.round(a) + 'ms'; }
+      mapEl.textContent = MAP[caught % MAP.length]; const r = cv.getBoundingClientRect(); if (typeof fx !== 'undefined' && fx) fx.burst(r.left + r.width * (.5 + lane * .55), r.top + r.height * .8, { n: 24, speed: 7, size: 4, g: .14 }); }
+    say(b, s + '  Click for the next ball.'); msg.classList.remove('off');
+  }
+  cv.addEventListener('pointerdown', press);
+  addEventListener('keydown', e => { if (e.code === 'Space' && vis && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && box.matches(':hover')) { e.preventDefault(); press(); } });
+  function frame(now) {
+    if (!vis) return; raf = requestAnimationFrame(frame);
+    const ink = '#12110e', sig = '#ff3b1f';
+    g.clearRect(0, 0, W, H);
+    /* pitch in perspective */
+    const hz = H * .2, bot = H * .74, tw = W * .05, bw = W * .5, cx = W / 2;
+    g.fillStyle = 'rgba(217,207,184,.5)'; g.beginPath(); g.moveTo(cx - tw, hz); g.lineTo(cx + tw, hz); g.lineTo(cx + bw / 2, bot + H * .12); g.lineTo(cx - bw / 2, bot + H * .12); g.fill();
+    g.strokeStyle = 'rgba(18,17,14,.28)'; g.lineWidth = 1;
+    [[.0, 1], [.78, 1]].forEach(([u]) => { const y = hz + (bot - hz) * u, hw = tw + (bw / 2 - tw) * u; g.beginPath(); g.moveTo(cx - hw, y); g.lineTo(cx + hw, y); g.stroke(); });
+    [[-.5], [.5]].forEach(([s]) => { g.beginPath(); g.moveTo(cx + s * tw * 2, hz); g.lineTo(cx + s * bw, bot + H * .12); g.stroke(); });
+    /* far stumps (bowler's end) + near stumps */
+    const stump = (x, y, h, w) => { g.fillStyle = ink; [-1, 0, 1].forEach(i => g.fillRect(x + i * w * 1.6 - w / 2, y - h, w, h)); g.fillStyle = sig; g.fillRect(x - w * 2.2, y - h - w, w * 4.4, w * .8); };
+    stump(cx, hz + 4, H * .06, 1.4); stump(cx, bot + H * .05, H * .17, 3.2);
+    /* ball */
+    let u = 0; const el = (now - t0) / 1000;
+    if (state === 'bowling') { u = el / D; if (u > 1.28) { finish('Dropped!', 'It went past the gloves.', false, 0); state = 'done'; } }
+    else if (state === 'done' && res) u = res.ok ? 1 : (res.err < 0 ? Math.min(1, ((res.at - t0) / 1000) / D) : 1.1);
+    if (state === 'bowling' || state === 'done') {
+      const uu = Math.min(u, 1.12), pu = Math.pow(Math.max(0, uu), 1.6);
+      const bx = cx + lane * bw * pu, y0 = hz + (bot - hz) * pu;
+      const bounce = Math.abs(Math.sin(Math.min(uu, 1) * Math.PI * 1.55)) * H * .16 * (1 - uu * .55) * (uu < 1 ? 1 : 0);
+      const r = 3 + pu * 15;
+      g.fillStyle = 'rgba(18,17,14,.22)'; g.beginPath(); g.ellipse(bx, y0 + r * .6, r * .9, r * .3, 0, 0, 7); g.fill();
+      g.fillStyle = sig; g.beginPath(); g.arc(bx, y0 - bounce - r * .4, r, 0, 7); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = Math.max(1, r * .12); g.beginPath(); g.arc(bx, y0 - bounce - r * .4, r * .78, -.9 + el * 9, .9 + el * 9); g.stroke();
+    }
+    /* gloves */
+    const gx = cx + lane * bw, gy = bot + H * .09, near = state === 'bowling' ? clamp(1 - Math.abs(el - D) * 2.4, 0, 1) : (res && res.ok ? 1 : 0);
+    g.fillStyle = ink; [-1, 1].forEach(s => { g.beginPath(); g.ellipse(gx + s * (30 - near * 14), gy, 17, 22 + near * 6, s * .35, 0, 7); g.fill(); });
+    g.fillStyle = sig; [-1, 1].forEach(s => { g.beginPath(); g.ellipse(gx + s * (30 - near * 14), gy - 4, 10, 12, s * .35, 0, 7); g.fill(); });
+    if (state === 'idle') { g.fillStyle = 'rgba(18,17,14,.5)'; g.font = '12px "JetBrains Mono", monospace'; g.textAlign = 'center'; g.fillText('▶ click to bowl the first ball', cx, H * .55); }
+  }
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(frame); }).observe(box);
+  say('Take the catch.', 'Click, tap or press Space the instant the ball hits the gloves.');
 })();
 
 /* ─── type "six" anywhere ─── */
