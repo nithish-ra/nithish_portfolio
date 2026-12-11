@@ -70,10 +70,6 @@
   <div class="hero-labels" id="hero-labels" aria-hidden="true"></div>
   <div class="hero-tip" id="hero-tip" aria-hidden="true"></div>
   <div class="grid-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="stickers hero-stickers">
-    <div class="sticker round red" style="--r:-12deg;left:57%;top:24%" title="Go on, drag me">drag<br>me ↘</div>
-    <div class="sticker black" style="--r:7deg;left:78%;top:15%">Ships LLM apps</div>
-    <div class="sticker paper" style="--r:-5deg;left:70%;top:68%">click a node ✦</div>
   </div>
 
   <div class="hero-inner">
@@ -156,71 +152,78 @@
   </div>
 </section>
 
-<!-- ═════════ 02 EXPERIENCE ═════════ -->
-<section class="sheet alt" id="experience" data-sec="02" data-name="EXPERIENCE LOG">
-  <div class="wrap">
-    <header class="sheet-head">
-      <span class="sheet-no mono">02</span>
-      <h2 data-split>The commit <em>history</em>.</h2>
-      <span class="sheet-meta mono">SHEET 02 / 06 &nbsp;·&nbsp; EXPERIENCE</span>
-    </header>
+<!-- ═════════ 02 EXPERIENCE — the machine ═════════ -->
+<section class="machine dark" id="experience" data-sec="02" data-name="EXPERIENCE">
+  <div class="mach-pin" id="mach-pin">
+    <div class="mach-stick">
+      <div class="mach-bg" aria-hidden="true"></div>
+      <div class="mach-canvas" id="mach-canvas" aria-hidden="true"></div>
+      <svg class="mach-lines" id="mach-lines" aria-hidden="true"><polyline points="" /><circle r="5" cx="0" cy="0" /></svg>
 
-    <div class="log">
-      <article class="commit head rv">
-        <div class="commit-ref mono"><b>HEAD</b><span>12/2026 — present</span></div>
-        <div class="commit-body">
-          <h3>Full-Stack Developer &amp; Automation Intern</h3>
-          <p class="org">Infineo</p>
-          <ul>
-            <li>Building full-stack applications and AI-powered automation workflows, wiring frontend, backend services and APIs together to streamline business processes.</li>
-          </ul>
-          <div class="tags"><span>Full-stack</span><span>Automation</span><span>APIs</span><span>AI workflows</span></div>
-        </div>
-      </article>
+      <div class="wrap mach-ui">
+        <header class="sheet-head">
+          <span class="sheet-no mono">02</span>
+          <h2 data-split>Under the <em>hood</em>.</h2>
+          <span class="sheet-meta mono">SHEET 02 / 06 &nbsp;·&nbsp; EXPERIENCE</span>
+        </header>
 
-      <article class="commit rv">
-        <div class="commit-ref mono"><b>HEAD~1</b><span>05/2026 — 07/2026</span></div>
-        <div class="commit-body">
-          <h3>AI Software Engineer Trainee Intern</h3>
-          <p class="org">DriveThruData LLP · Chennai</p>
-          <ul>
-            <li>Developed <b>Gemini-powered healthcare voice agents</b> and multi-agent clinical triage and discharge assistants using React, Python and RAG.</li>
-            <li>Built appointment automation and visual workflows with <b>n8n</b> and <b>React Flow</b>; explored Text-to-SQL and LLM applications using LangChain and vector databases.</li>
-          </ul>
-          <div class="tags"><span>Gemini</span><span>RAG</span><span>Multi-agent</span><span>React</span><span>Python</span><span>n8n</span><span>LangChain</span></div>
+        <div class="mach-panels" id="mach-panels">
+          <article class="mach-panel on" aria-hidden="false">
+            <span class="mach-num" aria-hidden="true">01</span>
+            <p class="mono mach-ref"><b>HEAD</b> · 12/2026 — present</p>
+            <h3>Full-Stack Developer &amp; Automation Intern</h3>
+            <p class="org">Infineo</p>
+            <ul><li>Building full-stack applications and AI-powered automation workflows, wiring frontend, backend services and APIs together to streamline business processes.</li></ul>
+            <div class="tags"><span>Full-stack</span><span>Automation</span><span>APIs</span><span>AI workflows</span></div>
+          </article>
+          <article class="mach-panel" aria-hidden="true">
+            <span class="mach-num" aria-hidden="true">02</span>
+            <p class="mono mach-ref"><b>HEAD~1</b> · 05/2026 — 07/2026</p>
+            <h3>AI Software Engineer Trainee Intern</h3>
+            <p class="org">DriveThruData LLP · Chennai</p>
+            <ul>
+              <li>Developed <b>Gemini-powered healthcare voice agents</b> and multi-agent clinical triage and discharge assistants using React, Python and RAG.</li>
+              <li>Built appointment automation and visual workflows with <b>n8n</b> and <b>React Flow</b>; explored Text-to-SQL and LLM applications using LangChain and vector databases.</li>
+            </ul>
+            <div class="tags"><span>Gemini</span><span>RAG</span><span>Multi-agent</span><span>React</span><span>Python</span><span>n8n</span><span>LangChain</span></div>
+          </article>
+          <article class="mach-panel" aria-hidden="true">
+            <span class="mach-num" aria-hidden="true">03</span>
+            <p class="mono mach-ref"><b>HEAD~2</b> · 05/2025 — 07/2025</p>
+            <h3>Research Intern</h3>
+            <p class="org">IIITDM Kancheepuram · Chennai</p>
+            <ul>
+              <li>Contributed to research in <b>high-performance computing and cybersecurity</b> through benchmarking, literature reviews and prototyping.</li>
+              <li>Built a <b>Java-based vulnerability parser from scratch</b> and collaborated with PhD scholars on real-world security problems.</li>
+            </ul>
+            <div class="tags"><span>HPC</span><span>Cybersecurity</span><span>Java</span><span>Benchmarking</span></div>
+          </article>
+          <article class="mach-panel" aria-hidden="true">
+            <span class="mach-num" aria-hidden="true">04</span>
+            <p class="mono mach-ref"><b>HEAD~3</b> · 11/2023 — 12/2024</p>
+            <h3>Intern</h3>
+            <p class="org">Learning Room (Ed-Tech) · Chennai</p>
+            <ul><li>Supported startup operations, digital marketing, content creation, poster design and creative workflows using Canva.</li></ul>
+            <div class="tags"><span>Operations</span><span>Content</span><span>Canva</span></div>
+          </article>
         </div>
-      </article>
 
-      <article class="commit rv">
-        <div class="commit-ref mono"><b>HEAD~2</b><span>05/2025 — 07/2025</span></div>
-        <div class="commit-body">
-          <h3>Research Intern</h3>
-          <p class="org">IIITDM Kancheepuram · Chennai</p>
-          <ul>
-            <li>Contributed to research in <b>high-performance computing and cybersecurity</b> through benchmarking, literature reviews and prototyping.</li>
-            <li>Built a <b>Java-based vulnerability parser from scratch</b> and collaborated with PhD scholars on real-world security problems.</li>
-          </ul>
-          <div class="tags"><span>HPC</span><span>Cybersecurity</span><span>Java</span><span>Benchmarking</span></div>
+        <div class="mach-foot">
+          <ol class="mach-nav" id="mach-nav">
+            <li><button type="button" class="on"><b class="mono">01</b>Infineo</button></li>
+            <li><button type="button"><b class="mono">02</b>DriveThruData</button></li>
+            <li><button type="button"><b class="mono">03</b>IIITDM</button></li>
+            <li><button type="button"><b class="mono">04</b>Learning Room</button></li>
+          </ol>
+          <div class="mach-meta mono"><span id="mach-hud">BOARD 01/04 · CPU · INFINEO</span><span class="mach-hint">scroll to disassemble · drag to rotate</span></div>
         </div>
-      </article>
-
-      <article class="commit rv">
-        <div class="commit-ref mono"><b>HEAD~3</b><span>11/2023 — 12/2024</span></div>
-        <div class="commit-body">
-          <h3>Intern</h3>
-          <p class="org">Learning Room (Ed-Tech) · Chennai</p>
-          <ul>
-            <li>Supported startup operations, digital marketing, content creation, poster design and creative workflows using Canva.</li>
-          </ul>
-          <div class="tags"><span>Operations</span><span>Content</span><span>Canva</span></div>
-        </div>
-      </article>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ═════════ 03 SYSTEMS ═════════ -->
-<section class="sheet" id="projects" data-sec="03" data-name="SYSTEMS">
+<section class="sheet tear-top" id="projects" data-sec="03" data-name="SYSTEMS">
   <div class="wrap">
     <header class="sheet-head">
       <span class="sheet-no mono">03</span>
@@ -353,6 +356,7 @@
     </header>
 
     <div class="beyond-grid">
+      <div class="beyond-left">
       <div class="score rv">
         <div class="score-head mono"><span>SCORECARD</span><span>WK-BAT · TAMIL NADU</span></div>
         <div class="score-title">Tamil Nadu Cricket Representative</div>
@@ -364,6 +368,21 @@
           <div class="inn"><b>U-19</b><span class="mono">Tamil Nadu</span></div>
         </div>
         <a class="mono score-link" href="https://youtu.be/eijEw3jorwg?si=a_zJuYBm0g139iBV" target="_blank" rel="noopener">Watch the interview ↗</a>
+      </div>
+
+      <div class="reveal rv" id="reveal" style="--x:50%" tabindex="0" role="slider" aria-label="Reveal: on the field versus on the terminal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <div class="rev-layer rev-a">
+          <p class="mono rev-label">On the field</p>
+          <h3>Behind the stumps, <em>every ball counts.</em></h3>
+          <ul class="mono"><li>Wicketkeeper-batsman</li><li>Captain · school &amp; college</li><li>Tamil Nadu U-12 → U-19</li></ul>
+        </div>
+        <div class="rev-layer rev-b" aria-hidden="true">
+          <p class="mono rev-label">On the terminal</p>
+          <h3>Behind the API, <em>every request counts.</em></h3>
+          <ul class="mono"><li>LLM / RAG &amp; multi-agent apps</li><li>Backends &amp; automation</li><li>Security tooling</li></ul>
+        </div>
+        <div class="rev-handle" id="rev-handle"><span class="mono">drag</span></div>
+      </div>
       </div>
 
       <div class="beyond-right">
