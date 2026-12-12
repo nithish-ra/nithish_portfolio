@@ -1042,3 +1042,6 @@ html:not(.js) .w > span { transform: none; }
 .nav-links a.active { background: var(--ink); color: var(--paper); box-shadow: none; }
 .nav-links a.active b { color: #ffd86b; }
 .nav-clock { color: var(--paper); background: var(--ink); padding: .32rem .7rem; border-radius: 99px; font-weight: 500; font-size: .7rem; }
+
+.kicker-field { margin-left: .6rem; color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (max-width: 560px) { .kicker-field { display: none; } }
