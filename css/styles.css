@@ -1014,3 +1014,8 @@ html:not(.js) .w > span { transform: none; }
   .lg-row li { border-left: 0; padding: 0; }
   .lg-row li + li { border-top: 1px solid rgba(137,226,25,.3); padding-top: .9rem; }
 }
+
+/* project tags: black-and-gold chips */
+.devdesk .tags { gap: .65rem; }
+.devdesk .tags span { background: linear-gradient(180deg, #221d10, #060504); color: #ffe08a; border: 0; font-weight: 600;
+  box-shadow: 0 0 0 1.5px #ffd54f, inset 0 1px 0 rgba(255,236,160,.45), inset 0 -8px 14px -8px rgba(255,170,0,.35), 0 0 12px 1px rgba(255,195,40,.55), 0 9px 14px -8px rgba(60,40,0,.55); }
