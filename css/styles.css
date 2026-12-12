@@ -988,3 +988,9 @@ html:not(.js) .w > span { transform: none; }
 .shop-title { font-weight: 700; color: var(--ink); font-size: .8rem; }
 .shop-link { display: inline-flex; align-items: center; gap: .7rem; margin-top: 1.8rem; padding: .95rem 1.6rem; font-size: .82rem; font-weight: 700; letter-spacing: .1em; background: var(--signal); color: var(--ink); border: 2px solid var(--ink); box-shadow: 5px 5px 0 0 var(--ink); transition: transform .3s var(--ease), box-shadow .3s var(--ease), background .3s, color .3s; }
 .shop-link:hover { background: var(--ink); color: #ffd86b; transform: translate(-2px, -2px); box-shadow: 8px 8px 0 0 var(--ink); border-color: var(--ink); }
+@media (max-width: 560px) {
+  .bento > .tr-grades .rings { flex-wrap: nowrap; gap: .8rem; }
+  .bento > .tr-grades .ring { width: 132px; height: 132px; }
+  .bento > .tr-grades .ring b i { margin-top: 2rem; }
+  .bento > .tr-grades .ring em { bottom: 1.6rem; font-size: .66rem; }
+}
