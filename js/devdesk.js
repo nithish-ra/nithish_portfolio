@@ -291,6 +291,7 @@ export function initDevDesk({ wrap, host, panels, navBtns, hud, reduced }) {
   let last = performance.now(), t = 0, orbitT = -Math.PI / 2, camAz = 0, p = 0, pS = 0, camLook = new THREE.Vector3(1.3, 2.3, 0), camPos = new THREE.Vector3();
   const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
   const kbT = [new THREE.Vector3(), new THREE.Vector3()];
+  const sheet = wrap.querySelector('.sheet-head');
 
   function loop() {
     if (!visible) return;
@@ -356,8 +357,16 @@ export function initDevDesk({ wrap, host, panels, navBtns, hud, reduced }) {
       h.g.visible = h.v > .004;
       h.beam.visible = h.g.visible; if (!h.g.visible) return;
       const v = h.v, pe = ease(clamp(v * 1.25, 0, 1));
-      h.g.position.lerpVectors(screenPos.clone().add(desk.position), holoPos, pe); h.g.position.y += Math.sin(t * 1.1) * .05 * pe;
-      h.g.scale.setScalar(.04 + .96 * pe); h.g.rotation.y = (.46 + camAz) * .85;   // hologram turns with the camera so labels stay readable
+      /* shrink / lower the diagram if its top would cross the heading rule (depends on window shape) */
+      const half = Math.max(...h.nodes.map(o => Math.abs(o.pos.y))) + .24;
+      camera.updateMatrixWorld();
+      const y0 = (1 - tmp.copy(holoPos).project(camera).y) / 2 * vh, y1 = (1 - tmp2.copy(holoPos).setY(holoPos.y + 1).project(camera).y) / 2 * vh;
+      const rule = sheet ? sheet.getBoundingClientRect().bottom - host.getBoundingClientRect().top + 14 : 0;
+      const limit = holoPos.y + (y0 - rule) / Math.max(1, y0 - y1);
+      const fit = clamp((limit - (holoPos.y - half)) / (2 * half), .55, 1);
+      tmp.set(holoPos.x, Math.min(holoPos.y, limit - half * fit), holoPos.z);
+      h.g.position.lerpVectors(screenPos.clone().add(desk.position), tmp, pe); h.g.position.y += Math.sin(t * 1.1) * .05 * pe;
+      h.g.scale.setScalar((.04 + .96 * pe) * fit); h.g.rotation.y = (.46 + camAz) * .85;   // hologram turns with the camera so labels stay readable
       const n = h.nodes.length;
       h.nodes.forEach(o => { const s = ease(clamp((v - .22 - o.i / n * .5) / .25, 0, 1)); o.grp.scale.setScalar(Math.max(.001, s)); o.grp.position.y = o.pos.y + Math.sin(t * 1.4 + o.i) * .018; });
       h.edges.forEach(e => {

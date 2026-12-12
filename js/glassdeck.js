@@ -62,6 +62,7 @@ export function initGlassDeck({ section, pin, stage, cards, buttons, reduced }) 
       if (!show) return;
       c.style.transform = `translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
       c.style.opacity = o.toFixed(3);
+      c.style.pointerEvents = d < -.5 ? 'none' : '';          // a card that has flown past must not catch clicks
       c.style.zIndex = String(100 - Math.round(d * 10 + 20));
       c.classList.toggle('front', Math.abs(d) < .5);
     });

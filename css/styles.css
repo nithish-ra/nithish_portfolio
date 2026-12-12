@@ -1050,7 +1050,7 @@ html:not(.js) .w > span { transform: none; }
 .kbd-btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 1.5px #ffd54f, 0 0 22px 3px rgba(255,195,40,.85); }
 
 /* experience tags: little IC packages — solder pins, status LED, power-on when the board is selected */
-.machine .mach-panel .tags { gap: 1.45rem 1.15rem; padding-block: 6px; }
+.machine .mach-panel .tags { gap: 1.45rem 1.15rem; padding-block: 6px; margin-top: .5rem; }
 .machine .mach-panel .tags span {
   position: relative; padding: .55rem .85rem .55rem 1.7rem; border-radius: 3px; color: #fff; font-weight: 700; font-size: .8rem; letter-spacing: .06em;
   border: 1px solid rgba(255,59,31,.55);
@@ -1079,7 +1079,7 @@ html:not(.js) .w > span { transform: none; }
   .machine .mach-panel .org { margin: .15rem 0 .55rem; font-size: .9rem; }
   .machine .mach-panel ul { margin-bottom: .5rem; }
   .machine .mach-panel li { font-size: .83rem; line-height: 1.42; margin-bottom: .3rem; }
-  .machine .mach-panel .tags { gap: 1.15rem .9rem; }
+  .machine .mach-panel .tags { gap: 1.3rem .9rem; margin-top: .3rem; }
   .machine .mach-panel .tags span { padding: .32rem .65rem .32rem 1.5rem; font-size: .75rem; }
 }
 
@@ -1097,7 +1097,7 @@ html:not(.js) .w > span { transform: none; }
   .machine .mach-panel .org { margin: .2rem 0 .6rem; }
   .machine .mach-panel ul { margin-bottom: .6rem; }
   .machine .mach-panel li { font-size: .92rem; line-height: 1.45; margin-bottom: .3rem; }
-  .machine .mach-panel .tags { gap: .95rem .9rem; }
+  .machine .mach-panel .tags { gap: 1.35rem .9rem; margin-top: .45rem; }
   .machine .mach-panel .tags span { padding-block: .42rem; }
 }
 /* very short windows */
@@ -1105,3 +1105,6 @@ html:not(.js) .w > span { transform: none; }
   .machine .mach-panel h3 { font-size: 1.45rem; }
   .machine .mach-panel li { font-size: .8rem; line-height: 1.38; margin-bottom: .2rem; }
 }
+
+/* the stack's index stays above the cards that fly past it */
+.gl-index { position: relative; z-index: 5; }
