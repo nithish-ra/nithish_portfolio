@@ -933,3 +933,28 @@ html:not(.js) .w > span { transform: none; }
 .lang-asof { position: relative; z-index: 1; color: rgba(241,238,230,.55); }
 .lang-asof a { color: #89e219; border-bottom: 1px solid currentColor; }
 .lang-asof a:hover { color: var(--paper); }
+
+/* ═══ Beyond: aligned bento — three rows, two equal-height columns ═══ */
+.bento.trophies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; align-items: stretch; }
+.bento > * { min-width: 0; margin: 0; }
+.bento > .score { display: flex; flex-direction: column; }
+.bento .score-row { flex: 1; }
+.bento .score .inn { display: flex; flex-direction: column; justify-content: center; }
+.bento > .ball-wrap { height: auto; min-height: 340px; margin: 0; }
+.bento > .keeper { min-height: 400px; }
+.b-mates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 1.6rem; }
+.bento > .tr-lang, .bento > .tr-grades { grid-column: auto; }
+.bento > .tr-grades { display: flex; flex-direction: column; justify-content: center; }
+.bento > .tr-grades .rings { justify-content: space-evenly; }
+@media (max-width: 900px) {
+  .bento.trophies { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .bento > .ball-wrap { min-height: 280px; }
+  .b-mates { gap: 1.2rem; }
+}
+@media (max-width: 560px) { .b-mates { grid-template-columns: minmax(0, 1fr); } .b-mates .tr-cap { grid-column: auto; } }
+.score .inn b { white-space: nowrap; }
+@media (max-width: 560px) {
+  .score .inn { padding-left: .5rem; padding-right: .25rem; }
+  .score .inn b { font-size: 1.55rem; }
+  .score .inn span { font-size: .55rem; letter-spacing: .06em; }
+}
