@@ -1052,7 +1052,7 @@ html:not(.js) .w > span { transform: none; }
 /* experience tags: little IC packages — solder pins, status LED, power-on when the board is selected */
 .machine .mach-panel .tags { gap: 1.45rem 1.15rem; padding-block: 6px; }
 .machine .mach-panel .tags span {
-  position: relative; padding: .5rem .8rem .5rem 1.65rem; border-radius: 3px; color: #f4efe2; font-weight: 600;
+  position: relative; padding: .55rem .85rem .55rem 1.7rem; border-radius: 3px; color: #fff; font-weight: 700; font-size: .8rem; letter-spacing: .06em;
   border: 1px solid rgba(255,59,31,.55);
   background:
     radial-gradient(circle at .85rem 50%, #ffd9d2 0 1.5px, #ff3b1f 2px 3.5px, rgba(255,59,31,.35) 4px, transparent 7px),
@@ -1079,8 +1079,8 @@ html:not(.js) .w > span { transform: none; }
   .machine .mach-panel .org { margin: .15rem 0 .55rem; font-size: .9rem; }
   .machine .mach-panel ul { margin-bottom: .5rem; }
   .machine .mach-panel li { font-size: .83rem; line-height: 1.42; margin-bottom: .3rem; }
-  .machine .mach-panel .tags { gap: .9rem .9rem; }
-  .machine .mach-panel .tags span { padding: .28rem .6rem .28rem 1.45rem; font-size: .64rem; }
+  .machine .mach-panel .tags { gap: 1.15rem .9rem; }
+  .machine .mach-panel .tags span { padding: .32rem .65rem .32rem 1.5rem; font-size: .75rem; }
 }
 
 /* short laptop screens: keep the project chips above the project tabs */
