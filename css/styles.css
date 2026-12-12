@@ -901,3 +901,10 @@ html:not(.js) .w > span { transform: none; }
   .mach-panel li { font-size: .82rem; line-height: 1.42; margin-bottom: .35rem; }
   .mach-panel li:nth-child(n+3), .mach-panel .tags { display: none; }
 }
+
+/* résumé download */
+.btn-resume { background: var(--signal); color: var(--ink); border: 1px solid var(--ink); box-shadow: 4px 4px 0 0 var(--ink); }
+.btn-resume:hover { background: var(--ink); color: var(--paper); }
+.contact .btn-resume { background: var(--paper); }
+.contact .btn-resume:hover { background: var(--ink); color: var(--paper); }
+.hero-cta, .contact-actions { flex-wrap: wrap; }

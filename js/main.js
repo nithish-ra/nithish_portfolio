@@ -212,6 +212,7 @@ $('#copy-mail').addEventListener('click', async () => {
     { t: 'Certifications',     k: 'Go to',  run: go('credentials') },
     { t: 'Cricket & campus',   k: 'Go to',  run: go('beyond') },
     { t: 'Contact',            k: 'Go to',  run: go('contact') },
+    { t: 'Download résumé',     k: 'Action', run: () => $('.btn-resume').click() },
     { t: 'Copy email address', k: 'Action', run: () => $('#copy-mail').click() },
     { t: 'Hit a six  (or just type “six”)', k: 'Easter egg', run: () => fx && fx.hitSix() },
     { t: 'Open GitHub',        k: 'Link',   run: open('https://github.com/nithish-ra') },
