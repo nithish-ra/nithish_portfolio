@@ -1023,3 +1023,22 @@ html:not(.js) .w > span { transform: none; }
 /* keep panel titles clear of the big outline numbers */
 .mach-panel h3, .dd-panel h3 { padding-right: 8rem; text-wrap: balance; }
 @media (max-width: 900px) { .mach-panel h3, .dd-panel h3 { padding-right: 5rem; } }
+
+/* breathing room between the fixed header and pinned section headings */
+.mach-stick, .dd-stick, .gl-stick, .glass-sec.on .gl-stick { padding-top: 6.6rem; }
+.gl-ui { padding-top: 0; }
+@media (max-width: 900px) {
+  .mach-stick, .dd-stick, .glass-sec.on .gl-stick { padding-top: 5.8rem; }
+  .mach-canvas { top: 9.4rem; }
+  .dd-canvas { top: 8.4rem; }
+}
+/* clicking a nav link leaves the heading clear of the header too */
+.sheet, .contact { scroll-margin-top: 1rem; }
+
+/* header: darker, easier to read section names and clock */
+.nav-links a { color: var(--ink); font-weight: 600; font-size: .9rem; }
+.nav-links a b { color: var(--signal); font-weight: 700; font-size: .66rem; }
+.nav-links a:hover { background: rgba(18,17,14,.08); }
+.nav-links a.active { background: var(--ink); color: var(--paper); box-shadow: none; }
+.nav-links a.active b { color: #ffd86b; }
+.nav-clock { color: var(--paper); background: var(--ink); padding: .32rem .7rem; border-radius: 99px; font-weight: 500; font-size: .7rem; }
