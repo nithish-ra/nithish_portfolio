@@ -1042,3 +1042,9 @@ html:not(.js) .w > span { transform: none; }
 
 .kicker-field { margin-left: .6rem; color: var(--ink); font-weight: 600; white-space: nowrap; }
 @media (max-width: 560px) { .kicker-field { display: none; } }
+
+/* Ctrl K: black-and-gold chip */
+.kbd-btn, .kbd-btn:hover { background: linear-gradient(180deg, #221d10, #060504); border: 0; border-radius: 99px; padding: .34rem .6rem; gap: .28rem;
+  box-shadow: 0 0 0 1.5px #ffd54f, inset 0 1px 0 rgba(255,236,160,.45), 0 0 12px 1px rgba(255,195,40,.6), 0 8px 14px -8px rgba(60,40,0,.55); transition: box-shadow .3s, transform .3s var(--ease); }
+.kbd-btn kbd { background: transparent; border: 0; color: #ffe08a; font-weight: 600; }
+.kbd-btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 1.5px #ffd54f, 0 0 22px 3px rgba(255,195,40,.85); }
