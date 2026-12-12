@@ -12,7 +12,7 @@
    · monitor: live canvas texture — the project's code types out
    · hologram: nodes are glass blocks with labels, edges draw
      themselves, packets travel along them
-   · drag to orbit a little · click the rubber duck
+   · the camera sweeps around the desk on its own · drag to nudge it
    ═══════════════════════════════════════════════════════ */
 import * as THREE from '../vendor/three.module.min.js';
 import { DIAGRAMS } from './diagrams.js';
@@ -187,7 +187,7 @@ export function initDevDesk({ wrap, host, panels, navBtns, hud, reduced }) {
 
   /* ── holograms ── */
   const S = 3.3, SH = S / 520;
-  const holoPos = new THREE.Vector3(1.95, 3.55, .15);
+  const holoPos = new THREE.Vector3(1.95, 3.2, .15);
   const holos = KEYS.map((k, hi) => {
     const def = DIAGRAMS[k], g = new THREE.Group(); g.visible = false; scene.add(g);
     const by = {}; const nodes = def.nodes.map((n, i) => {
@@ -288,8 +288,8 @@ export function initDevDesk({ wrap, host, panels, navBtns, hud, reduced }) {
   /* ── loop ── */
   let visible = false;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { last = performance.now(); loop(); } }, { rootMargin: '100px' }).observe(wrap);
-  let last = performance.now(), t = 0, camAz = 0, p = 0, pS = 0, camLook = new THREE.Vector3(1.3, 2.3, 0), camPos = new THREE.Vector3();
-  const AZ = [.0, -.16, .14, -.06], tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
+  let last = performance.now(), t = 0, orbitT = -Math.PI / 2, camAz = 0, p = 0, pS = 0, camLook = new THREE.Vector3(1.3, 2.3, 0), camPos = new THREE.Vector3();
+  const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
   const kbT = [new THREE.Vector3(), new THREE.Vector3()];
 
   function loop() {
@@ -306,9 +306,11 @@ export function initDevDesk({ wrap, host, panels, navBtns, hud, reduced }) {
 
     /* camera */
     if (!dragging) { userYaw *= reduced ? 1 : Math.pow(.985, dt * 60); }
-    camAz += (AZ[cur] + userYaw - camAz) * k(2.6);
+    /* auto-orbit: a slow sweep around the desk that never loses sight of the screen; pauses while dragging */
+    if (!dragging && !reduced) orbitT += dt * .42;
+    camAz += ((reduced ? 0 : Math.sin(orbitT) * .48) + userYaw - camAz) * k(2.6);
     const dist = wide ? 10.4 : Math.max(9.4, 4.4 / Math.tan(THREE.MathUtils.degToRad(15)) / camera.aspect);
-    const baseAng = .3 + camAz, elev = 2.9 - pS * .3;
+    const baseAng = .46 + camAz, elev = 2.9 - pS * .3;
     camPos.set(camLook.x + Math.sin(baseAng) * dist * .98, elev + (wide ? 0 : .4), camLook.z + Math.cos(baseAng) * dist);
     camera.position.copy(camPos); camera.lookAt(camLook.x, camLook.y + (wide ? 0 : .5), camLook.z);
 
@@ -355,7 +357,7 @@ export function initDevDesk({ wrap, host, panels, navBtns, hud, reduced }) {
       h.beam.visible = h.g.visible; if (!h.g.visible) return;
       const v = h.v, pe = ease(clamp(v * 1.25, 0, 1));
       h.g.position.lerpVectors(screenPos.clone().add(desk.position), holoPos, pe); h.g.position.y += Math.sin(t * 1.1) * .05 * pe;
-      h.g.scale.setScalar(.04 + .96 * pe); h.g.rotation.y = .3 + Math.sin(t * .5) * .06 + userYaw * -.4;
+      h.g.scale.setScalar(.04 + .96 * pe); h.g.rotation.y = (.46 + camAz) * .85;   // hologram turns with the camera so labels stay readable
       const n = h.nodes.length;
       h.nodes.forEach(o => { const s = ease(clamp((v - .22 - o.i / n * .5) / .25, 0, 1)); o.grp.scale.setScalar(Math.max(.001, s)); o.grp.position.y = o.pos.y + Math.sin(t * 1.4 + o.i) * .018; });
       h.edges.forEach(e => {
