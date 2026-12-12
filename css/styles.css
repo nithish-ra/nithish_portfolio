@@ -885,3 +885,19 @@ html:not(.js) .w > span { transform: none; }
 .gl-card.front h3::after { content: ''; position: absolute; left: .22em; right: .22em; bottom: -.1em; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; animation: hunder .7s .6s var(--ease) forwards; }
 @keyframes hunder { to { transform: scaleX(1); } }
 .gl-no { display: inline-block; padding: .22rem .65rem; border-radius: 99px; background: var(--ink); color: #ffd86b !important; opacity: 1 !important; letter-spacing: .1em; box-shadow: 0 0 14px rgba(255,190,40,.55); margin-bottom: .9rem; }
+
+/* interview + cricket summary, side by side */
+.score-links { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); }
+.score-links .score-link { border-top: 0; }
+.score-link.alt { background: var(--ink); color: var(--paper); }
+.score-link.alt:hover { background: var(--signal); color: var(--ink); }
+@media (max-width: 520px) { .score-links { grid-template-columns: 1fr; } }
+
+/* phones: keep the experience panel inside its band */
+@media (max-width: 900px) {
+  .mach-panel h3 { font-size: 1.45rem; }
+  .mach-panel .org { margin: .2rem 0 .6rem; font-size: .9rem; }
+  .mach-panel ul { margin-bottom: 0; }
+  .mach-panel li { font-size: .82rem; line-height: 1.42; margin-bottom: .35rem; }
+  .mach-panel li:nth-child(n+3), .mach-panel .tags { display: none; }
+}
