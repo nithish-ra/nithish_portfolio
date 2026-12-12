@@ -924,3 +924,7 @@ html:not(.js) .w > span { transform: none; }
 .lang-stats li { padding: .28rem .7rem; border: 1px solid rgba(241,238,230,.3); border-radius: 99px; color: var(--paper); }
 .lang-asof { font-size: .55rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(241,238,230,.4); margin-top: .55rem; }
 @media (max-width: 560px) { .tr-lang { flex-direction: column; align-items: flex-start; } }
+.lang-spoken { display: grid; gap: .15rem; margin-bottom: .9rem; }
+.lang-spoken b { font-family: var(--serif); font-weight: 400; font-size: clamp(1.3rem, 2vw, 1.75rem); color: var(--paper); line-height: 1.15; }
+.lang-spoken span { color: rgba(241,238,230,.65); font-size: .85rem; margin-left: .45rem; }
+.tr-lang .lang-learn { padding-top: .75rem; border-top: 1px solid rgba(137,226,25,.3); }
