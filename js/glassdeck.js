@@ -46,6 +46,8 @@ export function initGlassDeck({ section, pin, stage, cards, buttons, reduced }) 
   stage.addEventListener('pointerleave', () => { mx = 0; my = 0; });
 
   const narrow = () => innerWidth < 760;
+  /* always settle on a whole card, so a passed card never lingers over the current one */
+  const at = () => Math.round(clamp(-pin.getBoundingClientRect().top / span(), 0, 1) * (N - 1));
 
   function place() {
     const k = narrow() ? .55 : 1;
@@ -53,8 +55,8 @@ export function initGlassDeck({ section, pin, stage, cards, buttons, reduced }) 
       const d = i - f;
       let x, y, z, ry, o, show = true;
       if (d < 0) {                                           // already passed: sweeps out front-left
-        const a = Math.min(1, -d / 1.15);
-        x = -a * 560 * k; y = a * -70; z = a * 160; ry = a * 32; o = 1 - a; show = a < 1;
+        const a = Math.min(1, -d / .9);      // gone completely before the next card settles
+        x = -a * 560 * k; y = a * -70; z = a * 160; ry = a * 32; o = (1 - a) * (1 - a); show = a < 1;
       } else {                                               // still ahead: stacked behind, rising & receding
         x = d * 70 * k; y = -d * 40; z = -d * 190; ry = -d * 3.5; o = Math.max(0, 1 - d * .2); show = d < 5.4;
       }
@@ -77,13 +79,13 @@ export function initGlassDeck({ section, pin, stage, cards, buttons, reduced }) 
     if (!visible || document.hidden) return;
     raf = requestAnimationFrame(loop);
     const dt = Math.min(.05, (now - last) / 1000); last = now;
-    target = clamp(-pin.getBoundingClientRect().top / span(), 0, 1) * (N - 1);
+    target = at();
     const k = reduced ? 1 : 1 - Math.exp(-dt * 7);
     f += (target - f) * k;
     tx += (mx - tx) * (reduced ? 1 : 1 - Math.exp(-dt * 5)); ty += (my - ty) * (reduced ? 1 : 1 - Math.exp(-dt * 5));
     place();
   }
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) { last = performance.now(); loop(last); } }, { threshold: 0 }).observe(pin);
-  f = target = clamp(-pin.getBoundingClientRect().top / span(), 0, 1) * (N - 1);
+  f = target = at();
   place();
 }
