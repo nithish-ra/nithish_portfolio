@@ -928,3 +928,8 @@ html:not(.js) .w > span { transform: none; }
 .lang-spoken b { font-family: var(--serif); font-weight: 400; font-size: clamp(1.3rem, 2vw, 1.75rem); color: var(--paper); line-height: 1.15; }
 .lang-spoken span { color: rgba(241,238,230,.65); font-size: .85rem; margin-left: .45rem; }
 .tr-lang .lang-learn { padding-top: .75rem; border-top: 1px solid rgba(137,226,25,.3); }
+.owl-link { display: block; flex: none; position: relative; z-index: 1; border-radius: 50%; transition: transform .3s var(--ease); }
+.owl-link:hover, .owl-link:focus-visible { transform: scale(1.14); }
+.lang-asof { position: relative; z-index: 1; color: rgba(241,238,230,.55); }
+.lang-asof a { color: #89e219; border-bottom: 1px solid currentColor; }
+.lang-asof a:hover { color: var(--paper); }
