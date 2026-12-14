@@ -169,7 +169,7 @@ export function initMachine({ wrap, host, svg, panels, navBtns, hud, reduced }) 
   new ResizeObserver(resize).observe(host); resize();
 
   /* ── loop ── */
-  let visible = false, raf = 0, last = performance.now(), t = 0, active = -1, e = 0;
+  let visible = false, raf = 0, last = performance.now(), t = 0, active = -1, e = 0, lastFill = -1;
   const v = new THREE.Vector3(), camTarget = new THREE.Vector3(0, 0, 0), poly = svg.querySelector('polyline'), dot = svg.querySelector('circle');
   const pRects = () => panels[0].parentElement.getBoundingClientRect();
 
@@ -187,8 +187,12 @@ export function initMachine({ wrap, host, svg, panels, navBtns, hud, reduced }) 
 
     const r = wrap.getBoundingClientRect(), span = Math.max(1, wrap.offsetHeight - innerHeight);
     const p = Math.min(1, Math.max(0, -r.top / span));
-    const idx = Math.min(3, Math.floor(p * 4));
-    if (idx !== active) setActive(idx);
+    /* stage from scroll, with a small buffer so a tiny back-and-forth at a boundary doesn't flip the panel */
+    const raw = p * 4;
+    const idx = active < 0 ? Math.min(3, Math.floor(raw)) : (raw < active - .04 || raw >= active + 1.04) ? Math.min(3, Math.floor(raw)) : active;
+    if (idx !== active) { setActive(idx); lastFill = -1; }
+    const fill = Math.round(Math.min(1, Math.max(0, raw - idx)) * 100) / 100;     // progress through this stage → thin bar on the active tab
+    if (fill !== lastFill) { lastFill = fill; navBtns[idx].style.setProperty('--fill', fill); }
 
     const ease = reduced ? 1 : 1 - Math.exp(-dt * 5.5), kF = reduced ? 1 : 1 - Math.exp(-dt * 8), kS = reduced ? 1 : 1 - Math.exp(-dt * 4);
     const eT = Math.min(1, .22 + p * 2.4); e += (eT - e) * ease;

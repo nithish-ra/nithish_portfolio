@@ -513,7 +513,7 @@ html:not(.js) .w > span { transform: none; }
 
 /* ═══════════════ v3 — the machine, reveal card ═══════════════ */
 .machine { position: relative; background: #0e0d0b; color: var(--paper); }
-.mach-pin { height: 440vh; }
+.mach-pin { height: 340vh; }
 .mach-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; padding-top: 4.6rem; }
 .mach-bg { position: absolute; inset: 0; background:
     radial-gradient(ellipse 55% 60% at 70% 48%, rgba(255,244,220,.13), transparent 70%),
@@ -604,7 +604,7 @@ html:not(.js) .w > span { transform: none; }
 /* ═══════════════ v4 — the glass deck (Stack) ═══════════════ */
 .glass-sec { position: relative; background-color: var(--paper-2); border-block: 1px solid var(--line); }
 .gl-pin { position: relative; }
-.glass-sec.on .gl-pin { height: 620vh; }
+.glass-sec.on .gl-pin { height: 520vh; }
 .gl-stick { position: relative; display: flex; flex-direction: column; padding-top: 4.6rem; }
 .glass-sec.on .gl-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .gl-orbs { position: absolute; inset: 0; pointer-events: none; }
@@ -673,7 +673,7 @@ html:not(.js) .w > span { transform: none; }
 
 /* ═══════════════ v5 — the dev diorama (projects) ═══════════════ */
 .dd-pin { display: none; }
-.devdesk.dd-on .dd-pin { display: block; height: 560vh; position: relative; }
+.devdesk.dd-on .dd-pin { display: block; height: 400vh; position: relative; }
 .devdesk.dd-on .sys-flat { display: none; }
 .dd-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; padding-top: 4.6rem; }
 .dd-bg { position: absolute; inset: 0; background:
@@ -1108,3 +1108,10 @@ html:not(.js) .w > span { transform: none; }
 
 /* the stack's index stays above the cards that fly past it */
 .gl-index { position: relative; z-index: 5; }
+
+/* thin progress bar on the active tab: shows how far through the current job / project you've scrolled */
+.mach-nav button, .dd-nav button { position: relative; }
+.mach-nav button.on::after, .dd-nav button.on::after {
+  content: ''; position: absolute; left: 1rem; right: 1rem; bottom: 4px; height: 2px; border-radius: 2px;
+  background: currentColor; opacity: .6; transform: scaleX(var(--fill, 0)); transform-origin: 0 50%;
+}
