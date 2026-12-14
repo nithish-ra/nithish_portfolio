@@ -287,8 +287,9 @@ export function initDevDesk({ wrap, host, panels, navBtns, hud, reduced }) {
 
   /* ── loop ── */
   let visible = false;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { last = performance.now(); loop(); } }, { rootMargin: '100px' }).observe(wrap);
-  let lastFill = -1, last = performance.now(), t = 0, orbitT = -Math.PI / 2, camAz = 0, p = 0, pS = 0, camLook = new THREE.Vector3(1.3, 2.3, 0), camPos = new THREE.Vector3();
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { snap = true; last = performance.now(); loop(); } }, { rootMargin: '100px' }).observe(wrap);
+  let lastFill = -1, want = 0, snap = true, stepAt = 0; const DWELL = 420;
+  let last = performance.now(), t = 0, orbitT = -Math.PI / 2, camAz = 0, p = 0, pS = 0, camLook = new THREE.Vector3(1.3, 2.3, 0), camPos = new THREE.Vector3();
   const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
   const kbT = [new THREE.Vector3(), new THREE.Vector3()];
   const sheet = wrap.querySelector('.sheet-head');
@@ -302,10 +303,13 @@ export function initDevDesk({ wrap, host, panels, navBtns, hud, reduced }) {
     /* scroll */
     const r = wrap.getBoundingClientRect(), span = Math.max(1, wrap.offsetHeight - innerHeight);
     p = clamp(-r.top / span, 0, 1); pS += (p - pS) * k(6);
-    const raw = p * 4 * .9999;                       // small buffer at the boundaries so the panel doesn't flicker
-    const idx = (raw < cur - .04 || raw >= cur + 1.04) ? Math.min(3, Math.floor(raw)) : cur;
-    if (idx !== cur) { setStage(idx); lastFill = -1; }
-    const fill = Math.round(Math.min(1, Math.max(0, raw - idx)) * 100) / 100;     // progress through this project → thin bar on the active tab
+    /* `want` = project the scroll position asks for; `cur` = the one on screen, which moves one step at a time with a short pause so a fast scroll can't skip projects */
+    const raw = p * 4 * .9999;
+    if (raw < want - .04 || raw >= want + 1.04) want = Math.min(3, Math.floor(raw));
+    if (snap) { snap = false; if (cur !== want) setStage(want); stepAt = now; lastFill = -1; }
+    else if (cur !== want && now - stepAt > DWELL) { setStage(cur + Math.sign(want - cur)); stepAt = now; lastFill = -1; }
+    const idx = cur;
+    const fill = Math.round((cur === want ? Math.min(1, Math.max(0, raw - want)) : cur < want ? 1 : 0) * 100) / 100;     // progress through this project → thin bar on the active tab
     if (fill !== lastFill) { lastFill = fill; navBtns[idx].style.setProperty('--fill', fill); }
 
     /* camera */

@@ -45,6 +45,7 @@ export function initGlassDeck({ section, pin, stage, cards, buttons, reduced }) 
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
   stage.addEventListener('pointerleave', () => { mx = 0; my = 0; });
 
+  let cur = 0, snap = true, stepAt = 0; const DWELL = 230;
   const narrow = () => innerWidth < 760;
   /* always settle on a whole card, so a passed card never lingers over the current one */
   const at = () => Math.round(clamp(-pin.getBoundingClientRect().top / span(), 0, 1) * (N - 1));
@@ -79,13 +80,17 @@ export function initGlassDeck({ section, pin, stage, cards, buttons, reduced }) 
     if (!visible || document.hidden) return;
     raf = requestAnimationFrame(loop);
     const dt = Math.min(.05, (now - last) / 1000); last = now;
-    target = at();
+    /* the card on screen moves one step at a time with a short pause, so a fast scroll plays each card in order instead of skipping */
+    const want = at();
+    if (snap) { snap = false; cur = want; stepAt = now; }
+    else if (cur !== want && now - stepAt > DWELL) { cur += Math.sign(want - cur); stepAt = now; }
+    target = cur;
     const k = reduced ? 1 : 1 - Math.exp(-dt * 7);
     f += (target - f) * k;
     tx += (mx - tx) * (reduced ? 1 : 1 - Math.exp(-dt * 5)); ty += (my - ty) * (reduced ? 1 : 1 - Math.exp(-dt * 5));
     place();
   }
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) { last = performance.now(); loop(last); } }, { threshold: 0 }).observe(pin);
-  f = target = at();
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) { snap = true; last = performance.now(); loop(last); } }, { threshold: 0 }).observe(pin);
+  f = target = cur = at();
   place();
 }

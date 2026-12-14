@@ -169,7 +169,7 @@ export function initMachine({ wrap, host, svg, panels, navBtns, hud, reduced }) 
   new ResizeObserver(resize).observe(host); resize();
 
   /* ── loop ── */
-  let visible = false, raf = 0, last = performance.now(), t = 0, active = -1, e = 0, lastFill = -1;
+  let visible = false, raf = 0, last = performance.now(), t = 0, active = -1, e = 0, lastFill = -1, want = 0, snap = true, stepAt = 0; const DWELL = 380;
   const v = new THREE.Vector3(), camTarget = new THREE.Vector3(0, 0, 0), poly = svg.querySelector('polyline'), dot = svg.querySelector('circle');
   const pRects = () => panels[0].parentElement.getBoundingClientRect();
 
@@ -188,10 +188,14 @@ export function initMachine({ wrap, host, svg, panels, navBtns, hud, reduced }) 
     const r = wrap.getBoundingClientRect(), span = Math.max(1, wrap.offsetHeight - innerHeight);
     const p = Math.min(1, Math.max(0, -r.top / span));
     /* stage from scroll, with a small buffer so a tiny back-and-forth at a boundary doesn't flip the panel */
+    /* `want` = the stage the scroll position asks for (with a small buffer at boundaries).
+       `active` = the stage on screen: it moves ONE step at a time with a short pause, so a fast scroll plays every stage in order instead of skipping. */
     const raw = p * 4;
-    const idx = active < 0 ? Math.min(3, Math.floor(raw)) : (raw < active - .04 || raw >= active + 1.04) ? Math.min(3, Math.floor(raw)) : active;
-    if (idx !== active) { setActive(idx); lastFill = -1; }
-    const fill = Math.round(Math.min(1, Math.max(0, raw - idx)) * 100) / 100;     // progress through this stage → thin bar on the active tab
+    if (raw < want - .04 || raw >= want + 1.04) want = Math.min(3, Math.floor(raw));
+    if (snap) { snap = false; if (active !== want) setActive(want); stepAt = now; lastFill = -1; }
+    else if (active !== want && now - stepAt > DWELL) { setActive(active + Math.sign(want - active)); stepAt = now; lastFill = -1; }
+    const idx = active;
+    const fill = Math.round((active === want ? Math.min(1, Math.max(0, raw - want)) : active < want ? 1 : 0) * 100) / 100;     // progress through this stage → thin bar on the active tab
     if (fill !== lastFill) { lastFill = fill; navBtns[idx].style.setProperty('--fill', fill); }
 
     const ease = reduced ? 1 : 1 - Math.exp(-dt * 5.5), kF = reduced ? 1 : 1 - Math.exp(-dt * 8), kS = reduced ? 1 : 1 - Math.exp(-dt * 4);
@@ -235,7 +239,7 @@ export function initMachine({ wrap, host, svg, panels, navBtns, hud, reduced }) 
     }
   }
 
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) { last = performance.now(); loop(last); } }, { threshold: 0 }).observe(wrap);
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) { snap = true; last = performance.now(); loop(last); } }, { threshold: 0 }).observe(wrap);
   setActive(0);
   return {};
 }
