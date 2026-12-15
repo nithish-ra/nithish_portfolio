@@ -82,8 +82,9 @@ export function initGlassDeck({ section, pin, stage, cards, buttons, reduced }) 
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     /* the card on screen moves one step at a time with a short pause, so a fast scroll plays each card in order instead of skipping */
     const want = at();
-    if (snap) { snap = false; cur = want; stepAt = now; }
-    else if (cur !== want && now - stepAt > DWELL) { cur += Math.sign(want - cur); stepAt = now; }
+    const wall = performance.now();      // real clock, so a stalled frame can't make two steps run back to back
+    if (snap) { snap = false; cur = want; stepAt = wall; }
+    else if (cur !== want && wall - stepAt > DWELL) { cur += Math.sign(want - cur); stepAt = wall; }
     target = cur;
     const k = reduced ? 1 : 1 - Math.exp(-dt * 7);
     f += (target - f) * k;

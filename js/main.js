@@ -12,7 +12,7 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const root = document.documentElement;
 const pad = (n, l) => String(Math.round(n)).padStart(l, '0');
 
-const canWebGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
+const canWebGL = (() => { try { const gl = document.createElement('canvas'); const x = gl.getContext('webgl2') || gl.getContext('webgl'); if (!x) return false; const l = x.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return true; } catch { return false; } })();   // the probe context is released straight away
 
 /* ─── shared particle fx (sparks, confetti, SIX!) ─── */
 let fx = null;
@@ -299,21 +299,33 @@ $$('.sticker').forEach(el => {
   });
 })();
 
+/* ─── heavy 3D scenes start only when their section is near ───
+   Each scene owns a WebGL context, GPU memory and a build step. Starting all of them at page load is what makes weak
+   phones struggle, so each one is started when its section is within ~1.5 screens of the viewport (before it is visible),
+   and its small script file is fetched ahead of time while the browser is idle. */
+function whenNear(el, start, margin = '150% 0px') {
+  if (!('IntersectionObserver' in window)) return start();
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: margin });
+  io.observe(el);
+}
+const idle = cb => ('requestIdleCallback' in window) ? requestIdleCallback(cb, { timeout: 4000 }) : setTimeout(cb, 2000);
+if (canWebGL) shown.then(() => idle(() => ['pixelplate', 'ball', 'machine', 'devdesk'].forEach(n => import(`./${n}.js`).catch(() => {}))));
+
 /* ─── portrait assembles from pixels on scroll (lazy) ─── */
 (function pixelPlate() {
   const plate = $('#plate'); if (!plate || reduced || !canWebGL) return;
   const img = $('img', plate), frame = $('.plate-frame', plate);
-  import('./pixelplate.js').then(m => m.initPixelPlate({ plate, frame, img })).catch(err => { console.warn('[pixelplate] disabled:', err); plate.classList.remove('pixelated'); });
+  whenNear(plate, () => import('./pixelplate.js').then(m => m.initPixelPlate({ plate, frame, img })).catch(err => { console.warn('[pixelplate] disabled:', err); plate.classList.remove('pixelated'); }));
 })();
 
 /* ─── cricket ball (lazy) ─── */
 (function ball() {
   const host = $('#ball-canvas'); if (!host) return;
   if (!canWebGL) { document.body.classList.add('no-webgl-ball'); return; }
-  import('./ball.js').then(m => m.initBall(host, { reduced, onBounce: () => {
+  whenNear(host, () => import('./ball.js').then(m => m.initBall(host, { reduced, onBounce: () => {
     if (!fx) return; const r = host.getBoundingClientRect();
     fx.burst(r.left + r.width / 2, r.top + r.height * .72, { n: 12, speed: 6, angle: -Math.PI / 2, spread: 2, size: 3, g: .22 });
-  } })).catch(err => { console.warn('[ball] disabled:', err); document.body.classList.add('no-webgl-ball'); });
+  } })).catch(err => { console.warn('[ball] disabled:', err); document.body.classList.add('no-webgl-ball'); }));
 })();
 
 /* ─── glass deck for the stack (lazy) ─── */
@@ -328,8 +340,8 @@ $$('.sticker').forEach(el => {
   const wrap = $('#mach-pin'); if (!wrap) return;
   const panels = $$('.mach-panel'), navBtns = $$('#mach-nav button');
   if (!canWebGL) { $('#experience').classList.add('machine-flat'); return; }
-  import('./machine.js').then(m => m.initMachine({ wrap, host: $('#mach-canvas'), svg: $('#mach-lines'), panels, navBtns, hud: $('#mach-hud'), reduced }))
-    .catch(err => { console.warn('[machine] disabled:', err); $('#experience').classList.add('machine-flat'); });
+  whenNear(wrap, () => import('./machine.js').then(m => m.initMachine({ wrap, host: $('#mach-canvas'), svg: $('#mach-lines'), panels, navBtns, hud: $('#mach-hud'), reduced }))
+    .catch(err => { console.warn('[machine] disabled:', err); $('#experience').classList.add('machine-flat'); }));
 })();
 
 /* ─── projects: developer diorama ─── */
@@ -342,8 +354,10 @@ $$('.sticker').forEach(el => {
     el.innerHTML = `<span class="dd-num" aria-hidden="true">0${i + 1}</span><p class="mono dd-ref">${idx ? idx.innerHTML : ''}</p><h3>${h3 ? h3.innerHTML : ''}</h3><p class="dd-sub">${sub ? sub.innerHTML : ''}</p><p class="dd-desc">${p ? p.innerHTML : ''}</p>${tags ? tags.outerHTML : ''}`;
     box.appendChild(el); return el;
   });
-  import('./devdesk.js').then(m => { m.initDevDesk({ wrap, host: $('#dd-canvas'), panels, navBtns: $$('#dd-nav button'), hud: $('#dd-hud'), reduced }); $('#projects').classList.add('dd-on'); })
-    .catch(err => { console.warn('[devdesk] disabled:', err); box.innerHTML = ''; });
+  /* the pinned layout is applied up front, so the page keeps its final height and nothing jumps when the 3D starts later */
+  const proj = $('#projects'); proj.classList.add('dd-on');
+  whenNear(wrap, () => import('./devdesk.js').then(m => { m.initDevDesk({ wrap, host: $('#dd-canvas'), panels, navBtns: $$('#dd-nav button'), hud: $('#dd-hud'), reduced }); })
+    .catch(err => { console.warn('[devdesk] disabled:', err); box.innerHTML = ''; proj.classList.remove('dd-on'); }));
 })();
 
 /* ─── keeper's reflex mini-game ─── */

@@ -192,8 +192,9 @@ export function initMachine({ wrap, host, svg, panels, navBtns, hud, reduced }) 
        `active` = the stage on screen: it moves ONE step at a time with a short pause, so a fast scroll plays every stage in order instead of skipping. */
     const raw = p * 4;
     if (raw < want - .04 || raw >= want + 1.04) want = Math.min(3, Math.floor(raw));
-    if (snap) { snap = false; if (active !== want) setActive(want); stepAt = now; lastFill = -1; }
-    else if (active !== want && now - stepAt > DWELL) { setActive(active + Math.sign(want - active)); stepAt = now; lastFill = -1; }
+    const wall = performance.now();      // real clock: a frame's own timestamp can lag far behind when it actually runs
+    if (snap) { snap = false; if (active !== want) setActive(want); stepAt = wall; lastFill = -1; }
+    else if (active !== want && wall - stepAt > DWELL) { setActive(active + Math.sign(want - active)); stepAt = wall; lastFill = -1; }
     const idx = active;
     const fill = Math.round((active === want ? Math.min(1, Math.max(0, raw - want)) : active < want ? 1 : 0) * 100) / 100;     // progress through this stage → thin bar on the active tab
     if (fill !== lastFill) { lastFill = fill; navBtns[idx].style.setProperty('--fill', fill); }
