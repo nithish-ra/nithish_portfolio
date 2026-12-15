@@ -1115,3 +1115,7 @@ html:not(.js) .w > span { transform: none; }
   content: ''; position: absolute; left: 1rem; right: 1rem; bottom: 4px; height: 2px; border-radius: 2px;
   background: currentColor; opacity: .6; transform: scaleX(var(--fill, 0)); transform-origin: 0 50%;
 }
+
+/* hero 3D: if it finishes after the page is already showing (slow device), it fades in instead of popping */
+.hero:not(.scene-on) .hero-canvas canvas, .hero:not(.scene-on) .hero-labels, .hero:not(.scene-on) .legend-chips { opacity: 0; }
+.hero.scene-late .hero-canvas canvas, .hero.scene-late .hero-labels, .hero.scene-late .legend-chips { transition: opacity 1.1s var(--ease); }

@@ -49,11 +49,15 @@ $$('.certs, .roles, .bom, .shop-chips').forEach(g => $$('.rv', g).forEach((c, i)
 $$('.hero .rv').forEach((c, i) => c.style.setProperty('--d', 0.35 + i * 0.12 + 's'));
 
 /* ─── hero 3D (lazy) ─── */
+/* If the page took long to arrive (slow network or phone), the visitor has already waited: show the page first,
+   with a short loader, and start the heavy 3D afterwards. On a quick load nothing changes. */
+const slowStart = performance.now() > 2000;
+let pageShown; const shown = new Promise(r => { pageShown = r; });
 let heroReady = Promise.resolve();
 (function initHeroScene() {
   const container = $('#hero-canvas');
   if (!canWebGL) { $('#hero').classList.add('no-webgl'); return; }
-  heroReady = import('./hero3d.js')
+  heroReady = (slowStart ? shown.then(() => new Promise(r => setTimeout(r, 300))) : Promise.resolve()).then(() => import('./hero3d.js'))
     .then(m => m.initHero({ container, labelsEl: $('#hero-labels'), tipEl: $('#hero-tip'), chipsEl: $('#legend-chips'), reduced, onBurst: (x, y) => fx && fx.burst(x, y, { n: 28, speed: 9, size: 5, g: .16 }) }))
     .catch(err => { console.warn('[hero3d] disabled:', err); $('#hero').classList.add('no-webgl'); });
 })();
@@ -65,7 +69,7 @@ import('./diagrams.js').then(m => m.initDiagrams(reduced)).catch(err => console.
 (function boot() {
   const el = $('#boot'), bar = $('#boot-bar'), pct = $('#boot-pct'), msg = $('#boot-msg');
   const seen = sessionStorage.getItem('nr-booted');
-  const total = reduced ? 0 : seen ? 350 : 1300;
+  const total = reduced ? 0 : (seen || slowStart) ? 350 : 1300;
   const msgs = ['initialising graph', 'loading typefaces', 'wiring signals', 'ready'];
   let done = false, start = performance.now();
   const finish = () => {
@@ -73,9 +77,12 @@ import('./diagrams.js').then(m => m.initDiagrams(reduced)).catch(err => console.
     bar.style.width = '100%'; pct.textContent = '100';
     el.classList.add('done'); root.classList.add('ready');
     sessionStorage.setItem('nr-booted', '1');
-    startReveals(); setTimeout(() => el.remove(), 1400);
+    startReveals(); pageShown(); setTimeout(() => el.remove(), 1400);
   };
-  const ready = Promise.all([document.fonts ? document.fonts.ready : 0, heroReady]).catch(() => {});
+  /* wait for fonts + hero 3D, but never longer than a cap: on a slow device the text appears first and the 3D fades in when it's ready */
+  const cap = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+  const ready = Promise.all([cap(document.fonts ? document.fonts.ready : 0, 2000), cap(slowStart ? 0 : heroReady, 2500)]).catch(() => {});
+  heroReady.then(() => { const h = $('#hero'); if (root.classList.contains('ready')) h.classList.add('scene-late'); h.classList.add('scene-on'); });
   (function tick(now) {
     if (done) return;
     const p = clamp((now - start) / Math.max(total, 1), 0, 1);
