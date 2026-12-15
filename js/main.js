@@ -415,5 +415,8 @@ $$('.sticker').forEach(el => {
   });
 })();
 
+/* ─── optional frame-rate readout: only when the link has ?fps ─── */
+if (/[?&]fps(&|=|$)/.test(location.search)) import('./fps.js').catch(() => {});
+
 /* ─── for the curious ─── */
 console.log('%cNithish Ra%c  — hand-built, vanilla JS + three.js.\nHiring? nithish2370014@ssn.edu.in', 'font:italic 20px Georgia;color:#ff3b1f', 'font:12px monospace;color:#555');
