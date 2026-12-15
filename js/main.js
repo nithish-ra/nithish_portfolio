@@ -68,7 +68,8 @@ import('./diagrams.js').then(m => m.initDiagrams(reduced)).catch(err => console.
 /* ─── boot sequence ─── */
 (function boot() {
   const el = $('#boot'), bar = $('#boot-bar'), pct = $('#boot-pct'), msg = $('#boot-msg');
-  const seen = sessionStorage.getItem('nr-booted');
+  const store = { get() { try { return sessionStorage.getItem('nr-booted'); } catch (e) { return null; } }, set() { try { sessionStorage.setItem('nr-booted', '1'); } catch (e) {} } };
+  const seen = store.get();
   const total = reduced ? 0 : (seen || slowStart) ? 350 : 1300;
   const msgs = ['initialising graph', 'loading typefaces', 'wiring signals', 'ready'];
   let done = false, start = performance.now();
@@ -76,7 +77,7 @@ import('./diagrams.js').then(m => m.initDiagrams(reduced)).catch(err => console.
     if (done) return; done = true;
     bar.style.width = '100%'; pct.textContent = '100';
     el.classList.add('done'); root.classList.add('ready');
-    sessionStorage.setItem('nr-booted', '1');
+    store.set();
     startReveals(); pageShown(); setTimeout(() => el.remove(), 1400);
   };
   /* wait for fonts + hero 3D, but never longer than a cap: on a slow device the text appears first and the 3D fades in when it's ready */
