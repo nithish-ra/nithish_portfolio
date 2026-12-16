@@ -48,7 +48,7 @@ function menu() {
 }
 
 /* Watches real frame times for the first ~90 s of the visit, in 3-second windows (skipping hidden-tab time).
-   Two bad windows in a row => step down one tier. Never overrides a choice the visitor made themselves. */
+   Two bad windows in a row => step down one tier (Full -> Balanced -> Lite). Never overrides a choice the visitor made themselves. */
 function watch() {
   let manual = false; try { manual = !!localStorage.getItem('nr-perf'); } catch (e) {}
   if (manual || perf.mode === 'lite' || /[?&](lite|balanced|full)(&|=|$)/.test(location.search)) return;
@@ -66,7 +66,7 @@ function watch() {
         if (fps < limit) bad++; else bad = 0;
         if (bad >= 2) {
           off = true;
-          return go(fps < 22 || perf.mode === 'balanced' ? 'lite' : 'balanced', false);
+          return go(perf.mode === 'balanced' || fps < 12 ? 'lite' : 'balanced', false);   // one tier at a time; straight to Lite only if it is crawling (< 12 fps)
         }
         if (!advised && perf.weak && perf.mode === 'full' && fps < 50) {
           advised = true; toast('Page running a little slow on this device?', 'Try Lite mode', () => go('lite', true));

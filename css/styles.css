@@ -1288,9 +1288,12 @@ html:not(.js) .w > span { transform: none; }
 #perf-toast button.x { background: none; color: var(--ink-3); padding: .2rem .4rem; font-size: 1rem; }
 
 /* Lite: static layout. The 3D scenes are never started (see main.js); this removes the remaining continuous cost. */
-.lite *, .lite *::before, .lite *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .2s !important; }   /* same trick as reduced-motion: 'forwards' animations still land on their end state */
-.lite .rv, .lite [data-split] .w > span { transition-delay: 0s !important; }
-.lite .ticker-track { animation: none !important; }
+.lite *, .lite *::before, .lite *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; }   /* same trick as reduced-motion: 'forwards' animations still land on their end state */
+/* basic motion that stays in Lite: reveals on scroll, headline words, counters, hover effects (all normal CSS transitions),
+   the scrolling ticker, the pulsing "open to roles" dot, and the diagram flow (paused while off-screen). */
+.lite .ticker-track { animation-duration: 55s !important; animation-iteration-count: infinite !important; }
+.lite .ticker-row.rev .ticker-track { animation-duration: 70s !important; }
+.lite .dot::after { animation-duration: 2s !important; animation-iteration-count: infinite !important; }
 .lite .nav.scrolled, .lite .lightbox, .lite .palette, .lite .gl-index button.on, .lite .dd-nav button, .lite .gl-card, .lite .gl-card.front { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 .lite .nav.scrolled { background: var(--paper); }
 .lite .gl-orbs, .lite .cursor, .lite .hero-stickers { display: none !important; }

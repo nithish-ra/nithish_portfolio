@@ -9,7 +9,8 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const perf = window.__perf || { mode: 'full', dpr: 2 };
 const lite = perf.mode === 'lite', balanced = perf.mode === 'balanced';
-const reduced = lite || matchMedia('(prefers-reduced-motion: reduce)').matches;   // lite behaves like reduced-motion
+const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = lite || prefersReduced;   // 'reduced' is handed to the 3D modules (which lite never loads); basic page motion below follows prefersReduced only
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const root = document.documentElement;
 const pad = (n, l) => String(Math.round(n)).padStart(l, '0');
@@ -65,14 +66,14 @@ let heroReady = Promise.resolve();
 })();
 
 /* ─── diagrams (lazy) ─── */
-import('./diagrams.js').then(m => m.initDiagrams(reduced)).catch(err => console.warn('[diagrams] disabled:', err));
+import('./diagrams.js').then(m => m.initDiagrams(prefersReduced)).catch(err => console.warn('[diagrams] disabled:', err));
 
 /* ─── boot sequence ─── */
 (function boot() {
   const el = $('#boot'), bar = $('#boot-bar'), pct = $('#boot-pct'), msg = $('#boot-msg');
   const store = { get() { try { return sessionStorage.getItem('nr-booted'); } catch (e) { return null; } }, set() { try { sessionStorage.setItem('nr-booted', '1'); } catch (e) {} } };
   const seen = store.get();
-  const total = reduced ? 0 : (seen || slowStart) ? 350 : 1300;
+  const total = prefersReduced ? 0 : (seen || slowStart || lite) ? 350 : 1300;
   const msgs = ['initialising graph', 'loading typefaces', 'wiring signals', 'ready'];
   let done = false, start = performance.now();
   const finish = () => {
@@ -107,10 +108,10 @@ function startReveals() {
   const co = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; co.unobserve(e.target);
     const to = parseFloat(e.target.dataset.count), dec = +e.target.dataset.dec || 0, dur = 1500, t0 = performance.now();
-    if (reduced) return;
+    if (prefersReduced) return;
     (function step(now) { const p = clamp((now - t0) / dur, 0, 1); e.target.textContent = (to * (1 - Math.pow(1 - p, 4))).toFixed(dec); if (p < 1) requestAnimationFrame(step); else e.target.textContent = to.toFixed(dec); })(t0);
   }), { threshold: 0.6 });
-  $$('[data-count]').forEach(n => { if (!reduced) n.textContent = (0).toFixed(+n.dataset.dec || 0); co.observe(n); });
+  $$('[data-count]').forEach(n => { if (!prefersReduced) n.textContent = (0).toFixed(+n.dataset.dec || 0); co.observe(n); });
 }
 
 /* ─── scroll-linked: nav, progress, HUD, section spy ─── */
@@ -212,7 +213,7 @@ $('#copy-mail').addEventListener('click', async () => {
 /* ─── command palette (Ctrl/⌘ K  or  /) ─── */
 (function palette() {
   const box = $('#palette'), input = $('#palette-input'), list = $('#palette-list');
-  const go = id => () => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); };
+  const go = id => () => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' }); };
   const open = url => () => window.open(url, '_blank', 'noopener');
   const cmds = [
     { t: 'Profile',            k: 'Go to',  run: go('about') },
@@ -440,7 +441,7 @@ if (canWebGL) shown.then(() => idle(() => ['pixelplate', 'ball', 'machine', 'dev
 })();
 
 /* ─── optional frame-rate readout: only when the link has ?fps ─── */
-import('./perf.js?v=20261216c').then(m => m.initPerf()).catch(() => {});
+import('./perf.js?v=20261216d').then(m => m.initPerf()).catch(() => {});
 if (/[?&]fps(&|=|$)/.test(location.search)) import('./fps.js').catch(() => {});
 
 /* ─── for the curious ─── */
