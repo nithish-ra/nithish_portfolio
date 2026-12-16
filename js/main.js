@@ -440,7 +440,7 @@ if (canWebGL) shown.then(() => idle(() => ['pixelplate', 'ball', 'machine', 'dev
 })();
 
 /* ─── optional frame-rate readout: only when the link has ?fps ─── */
-import('./perf.js').then(m => m.initPerf()).catch(() => {});
+import('./perf.js?v=20261216c').then(m => m.initPerf()).catch(() => {});
 if (/[?&]fps(&|=|$)/.test(location.search)) import('./fps.js').catch(() => {});
 
 /* ─── for the curious ─── */

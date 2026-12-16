@@ -18,7 +18,9 @@ function go(mode, manual) {
   ['lite', 'balanced', 'full'].forEach(k => u.searchParams.delete(k));
   let saved = false; try { saved = localStorage.getItem('nr-perf') === mode || sessionStorage.getItem('nr-auto') === mode; } catch (e) {}
   if (!saved) u.searchParams.set(mode, '');
-  location.href = u.toString();
+  /* Assigning the same address (for example one that already ends in #projects) does not reload the page,
+     so the new tier would be saved but never applied. Reload explicitly in that case. */
+  if (u.href === location.href) location.reload(); else location.assign(u.href);
 }
 
 function toast(text, label, onClick) {
@@ -51,12 +53,13 @@ function watch() {
   let manual = false; try { manual = !!localStorage.getItem('nr-perf'); } catch (e) {}
   if (manual || perf.mode === 'lite' || /[?&](lite|balanced|full)(&|=|$)/.test(location.search)) return;
   let last = 0, acc = 0, n = 0, bad = 0, total = 0, off = false, advised = false;
+  document.addEventListener('visibilitychange', () => { last = 0; acc = 0; n = 0; });   // time spent in another tab is not page cost
   const step = now => {
     if (off) return;
     if (document.hidden) { last = 0; return requestAnimationFrame(step); }
     if (last) {
       const dt = now - last;
-      if (dt < 500) { acc += Math.min(dt, 100); n++; }          // long gaps are tab switches or scene building, not steady cost
+      acc += Math.min(dt, 250); n++;      // a slow frame counts as slow (capped, so one long hitch can't decide alone)
       if (acc >= 3000) {
         const fps = n * 1000 / acc; total += acc; acc = 0; n = 0;
         const limit = perf.mode === 'full' ? 38 : 22;
