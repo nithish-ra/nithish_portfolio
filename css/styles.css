@@ -1267,3 +1267,44 @@ html:not(.js) .w > span { transform: none; }
 /* hero 3D: if it finishes after the page is already showing (slow device), it fades in instead of popping */
 .hero:not(.scene-on) .hero-canvas canvas, .hero:not(.scene-on) .hero-labels, .hero:not(.scene-on) .legend-chips { opacity: 0; }
 .hero.scene-late .hero-canvas canvas, .hero.scene-late .hero-labels, .hero.scene-late .legend-chips { transition: opacity 1.1s var(--ease); }
+
+
+/* ═══════════════ performance tiers (js/perf.js) ═══════════════ */
+.perf { position: relative; }
+.perf-btn { display: flex; align-items: center; gap: .4rem; padding: .34rem .7rem; border: 1px solid var(--line); border-radius: 99px; background: var(--card); font-family: var(--mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); transition: border-color .2s; }
+.perf-btn:hover { border-color: var(--ink); }
+.perf-btn i { width: .45rem; height: .45rem; border-radius: 50%; background: var(--signal); }
+.lite .perf-btn i { background: var(--ink-3); } .balanced .perf-btn i { background: #ffb703; }
+.perf-menu { position: absolute; right: 0; top: calc(100% + .5rem); z-index: 80; min-width: 220px; padding: .35rem; border: 1px solid var(--ink); border-radius: 10px; background: var(--card); box-shadow: 6px 6px 0 var(--ink); }
+.perf-menu[hidden] { display: none; }
+.perf-menu button { display: grid; width: 100%; text-align: left; gap: .1rem; padding: .55rem .7rem; border-radius: 7px; }
+.perf-menu button:hover { background: var(--paper-2); }
+.perf-menu button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
+.perf-menu b { font-weight: 500; font-size: .85rem; } .perf-menu small { font-size: .7rem; opacity: .65; }
+@media (max-width: 720px) { .perf-btn { padding: .3rem .55rem; } }
+#perf-toast { position: fixed; left: 1rem; bottom: 1rem; z-index: 980; display: flex; align-items: center; gap: .8rem; max-width: min(460px, calc(100vw - 2rem)); padding: .7rem .9rem; border: 1px solid var(--ink); border-radius: 10px; background: var(--card); box-shadow: 5px 5px 0 var(--ink); font-size: .8rem; opacity: 0; transform: translateY(12px); transition: opacity .4s, transform .4s; }
+#perf-toast.show { opacity: 1; transform: none; }
+#perf-toast button { flex: none; padding: .35rem .7rem; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: .75rem; }
+#perf-toast button.x { background: none; color: var(--ink-3); padding: .2rem .4rem; font-size: 1rem; }
+
+/* Lite: static layout. The 3D scenes are never started (see main.js); this removes the remaining continuous cost. */
+.lite *, .lite *::before, .lite *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .2s !important; }   /* same trick as reduced-motion: 'forwards' animations still land on their end state */
+.lite .rv, .lite [data-split] .w > span { transition-delay: 0s !important; }
+.lite .ticker-track { animation: none !important; }
+.lite .nav.scrolled, .lite .lightbox, .lite .palette, .lite .gl-index button.on, .lite .dd-nav button, .lite .gl-card, .lite .gl-card.front { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.lite .nav.scrolled { background: var(--paper); }
+.lite .gl-orbs, .lite .cursor, .lite .hero-stickers { display: none !important; }
+.lite .gl-card { background: var(--card); box-shadow: 0 1px 0 rgba(18,17,14,.08), 0 10px 24px -16px rgba(18,17,14,.35); }
+/* the Stack becomes a plain responsive grid of cards (no pinned scroll, no 3D deck) */
+.lite .gl-body { grid-template-columns: 1fr; align-items: start; }
+.lite .gl-index, .lite .gl-hint { display: none; }
+.lite .gl-view { height: auto; perspective: none; }
+.lite .gl-stage { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; cursor: auto; will-change: auto; }
+.lite .gl-card { width: auto; margin: 0; padding: 1.2rem 1.3rem 1.5rem; }
+.lite .gl-card h3 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); margin-bottom: .9rem; }
+.lite .gl-chips span { box-shadow: none; }
+.lite .glass-sec { padding-bottom: 3rem; }
+/* Balanced: 3D kept; cheaper compositing. */
+.balanced .gl-orbs i { animation: none; filter: blur(40px); }
+.balanced .nav.scrolled, .balanced .lightbox, .balanced .palette, .balanced .gl-index button.on, .balanced .dd-nav button { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.balanced .cursor { display: none !important; }

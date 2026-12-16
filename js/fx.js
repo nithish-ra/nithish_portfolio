@@ -12,7 +12,7 @@ export function initFx(reduced) {
   const P = []; let W = 0, H = 0, running = false;
 
   const size = () => {
-    const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    const d = Math.min(devicePixelRatio || 1, (window.__perf && window.__perf.dpr) || 2); W = innerWidth; H = innerHeight;
     c.width = W * d; c.height = H * d; c.style.width = W + 'px'; c.style.height = H + 'px'; ctx.setTransform(d, 0, 0, d, 0, 0);
   };
   size(); addEventListener('resize', size);

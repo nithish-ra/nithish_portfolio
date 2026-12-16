@@ -157,7 +157,7 @@ export function initMachine({ wrap, host, svg, panels, navBtns, hud, reduced }) 
   let Wd = 1, Hd = 1, wide = true;
   function resize() {
     const r = host.getBoundingClientRect(); Wd = Math.max(1, r.width); Hd = Math.max(1, r.height);
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(Wd, Hd, false);
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, (window.__perf && window.__perf.dpr) || 2)); renderer.setSize(Wd, Hd, false);
     canvas.style.width = Wd + 'px'; canvas.style.height = Hd + 'px';
     camera.aspect = Wd / Hd; camera.updateProjectionMatrix();
     wide = innerWidth > 900;

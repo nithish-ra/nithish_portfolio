@@ -59,7 +59,7 @@ function labelTex(text, color = '#12110e') {
 
 export function initDevDesk({ wrap, host, panels, navBtns, hud, reduced }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setClearColor(0, 0); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setClearColor(0, 0); renderer.setPixelRatio(Math.min(devicePixelRatio, (window.__perf && window.__perf.dpr) || 2));
   host.appendChild(renderer.domElement);
   const canvas = renderer.domElement; canvas.style.touchAction = 'pan-y';
 

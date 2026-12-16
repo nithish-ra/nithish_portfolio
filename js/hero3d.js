@@ -218,7 +218,7 @@ export function initHero({ container, labelsEl, tipEl, chipsEl, reduced, onBurst
 
   function resize() {
     const r = container.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, (window.__perf && window.__perf.dpr) || 2);
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
     renderer.domElement.style.width = W + 'px'; renderer.domElement.style.height = H + 'px';
     camera.aspect = W / H; camera.updateProjectionMatrix();
