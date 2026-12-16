@@ -11,7 +11,7 @@ const root = document.documentElement;
 
 function go(mode, manual) {
   try {
-    if (manual) { localStorage.setItem('nr-perf', mode); sessionStorage.removeItem('nr-auto'); }
+    if (manual) { localStorage.setItem('nr-perf', mode); sessionStorage.removeItem('nr-auto'); sessionStorage.removeItem('nr-auto-told'); }
     else sessionStorage.setItem('nr-auto', mode);
   } catch (e) { /* storage blocked: fall back to a link parameter below */ }
   const u = new URL(location.href);
@@ -23,15 +23,19 @@ function go(mode, manual) {
   if (u.href === location.href) location.reload(); else location.assign(u.href);
 }
 
-function toast(text, label, onClick) {
+function toast(title, text, label, onClick) {
   if (document.getElementById('perf-toast')) return;
-  const t = document.createElement('div'); t.id = 'perf-toast'; t.setAttribute('role', 'status');
-  t.innerHTML = `<span></span><button type="button"></button><button type="button" class="x" aria-label="Dismiss">×</button>`;
-  t.firstChild.textContent = text; t.children[1].textContent = label;
-  t.children[1].onclick = onClick; t.children[2].onclick = () => t.remove();
+  const t = document.createElement('div'); t.id = 'perf-toast'; t.setAttribute('role', 'alert');
+  t.innerHTML = '<i class="pt-ico" aria-hidden="true">!</i><div class="pt-msg"><b></b><span></span></div><button type="button" class="pt-go"></button><button type="button" class="x" aria-label="Dismiss">\u00d7</button>';
+  t.querySelector('b').textContent = title; t.querySelector('span').textContent = text;
+  const go = t.querySelector('.pt-go'); go.textContent = label; go.onclick = onClick;
+  const close = () => { t.classList.remove('show'); setTimeout(() => t.remove(), 500); };
+  t.querySelector('.x').onclick = close;
   document.body.appendChild(t);
-  setTimeout(() => t.classList.add('show'), 30);
-  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 500); }, 14000);
+  requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('show')));
+  let timer = setTimeout(close, 25000);                         // long enough to be read; pauses while the pointer is on it
+  t.addEventListener('pointerenter', () => clearTimeout(timer));
+  t.addEventListener('pointerleave', () => { timer = setTimeout(close, 6000); });
 }
 
 function menu() {
@@ -69,7 +73,7 @@ function watch() {
           return go(perf.mode === 'balanced' || fps < 12 ? 'lite' : 'balanced', false);   // one tier at a time; straight to Lite only if it is crawling (< 12 fps)
         }
         if (!advised && perf.weak && perf.mode === 'full' && fps < 50) {
-          advised = true; toast('Page running a little slow on this device?', 'Try Lite mode', () => go('lite', true));
+          advised = true; toast('Running a little slowly?', 'Lite mode keeps the same content with far lighter effects.', 'Try Lite mode', () => go('lite', true));
         }
         if (total > 90000) { off = true; return; }
       }
@@ -81,7 +85,10 @@ function watch() {
 
 export function initPerf() {
   menu();
-  if (perf.auto) toast(`Switched to ${perf.mode === 'lite' ? 'Lite' : 'Balanced'} mode because the page was running slowly.`, 'Back to Full', () => go('full', true));
+  if (perf.auto) {                                              // tell the visitor once per session, not on every reload
+    let told = false; try { told = !!sessionStorage.getItem('nr-auto-told'); sessionStorage.setItem('nr-auto-told', '1'); } catch (e) {}
+    if (!told) toast(`Switched to ${perf.mode === 'lite' ? 'Lite' : 'Balanced'} mode`, 'The page was running slowly on this device, so heavy effects are now off.', 'Back to Full', () => go('full', true));
+  }
   const start = () => setTimeout(watch, 1500);
   if (root.classList.contains('ready')) start();
   else new MutationObserver((_, o) => { if (root.classList.contains('ready')) { o.disconnect(); start(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });

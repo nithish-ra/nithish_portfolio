@@ -1282,10 +1282,18 @@ html:not(.js) .w > span { transform: none; }
 .perf-menu button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
 .perf-menu b { font-weight: 500; font-size: .85rem; } .perf-menu small { font-size: .7rem; opacity: .65; }
 @media (max-width: 720px) { .perf-btn { padding: .3rem .55rem; } }
-#perf-toast { position: fixed; left: 1rem; bottom: 1rem; z-index: 980; display: flex; align-items: center; gap: .8rem; max-width: min(460px, calc(100vw - 2rem)); padding: .7rem .9rem; border: 1px solid var(--ink); border-radius: 10px; background: var(--card); box-shadow: 5px 5px 0 var(--ink); font-size: .8rem; opacity: 0; transform: translateY(12px); transition: opacity .4s, transform .4s; }
-#perf-toast.show { opacity: 1; transform: none; }
-#perf-toast button { flex: none; padding: .35rem .7rem; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: .75rem; }
-#perf-toast button.x { background: none; color: var(--ink-3); padding: .2rem .4rem; font-size: 1rem; }
+#perf-toast { position: fixed; left: 50%; bottom: 1.6rem; z-index: 980; display: flex; align-items: center; gap: 1rem; width: min(640px, calc(100vw - 2rem)); padding: 1rem 1.1rem 1rem 1rem; border: 2px solid var(--ink); border-radius: 14px; background: var(--signal); color: var(--ink); box-shadow: 6px 6px 0 var(--ink); opacity: 0; transform: translate(-50%, 28px) scale(.96); transition: opacity .35s, transform .5s cubic-bezier(.2, 1.4, .4, 1); }
+#perf-toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); animation: ptpulse 1.4s .5s 3; }
+@keyframes ptpulse { 0%, 100% { box-shadow: 6px 6px 0 var(--ink), 0 0 0 0 rgba(255,59,31,.65); } 60% { box-shadow: 6px 6px 0 var(--ink), 0 0 0 16px rgba(255,59,31,0); } }
+#perf-toast .pt-ico { flex: none; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--serif); font-style: normal; font-size: 1.6rem; line-height: 1; }
+#perf-toast .pt-msg { flex: 1; min-width: 0; display: grid; gap: .15rem; }
+#perf-toast .pt-msg b { font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; }
+#perf-toast .pt-msg span { font-size: .85rem; line-height: 1.35; color: rgba(18,17,14,.85); }
+#perf-toast button.pt-go { flex: none; padding: .65rem 1.1rem; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: .85rem; font-weight: 600; white-space: nowrap; transition: transform .2s, background .2s; }
+#perf-toast button.pt-go:hover { background: var(--paper); color: var(--ink); transform: translateY(-2px); }
+#perf-toast button.x { flex: none; align-self: flex-start; padding: 0 .3rem; background: none; color: var(--ink); font-size: 1.5rem; line-height: 1; opacity: .7; }
+#perf-toast button.x:hover { opacity: 1; }
+@media (max-width: 560px) { #perf-toast { flex-wrap: wrap; bottom: 1rem; } #perf-toast .pt-msg { flex-basis: calc(100% - 4.5rem); } #perf-toast button.pt-go { margin-left: 3.5rem; } #perf-toast button.x { position: absolute; top: .5rem; right: .6rem; } }
 
 /* Lite: static layout. The 3D scenes are never started (see main.js); this removes the remaining continuous cost. */
 .lite *, .lite *::before, .lite *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; }   /* same trick as reduced-motion: 'forwards' animations still land on their end state */
@@ -1294,6 +1302,7 @@ html:not(.js) .w > span { transform: none; }
 .lite .ticker-track { animation-duration: 55s !important; animation-iteration-count: infinite !important; }
 .lite .ticker-row.rev .ticker-track { animation-duration: 70s !important; }
 .lite .dot::after { animation-duration: 2s !important; animation-iteration-count: infinite !important; }
+.lite #perf-toast.show { animation-duration: 1.4s !important; animation-delay: .5s !important; animation-iteration-count: 3 !important; }
 .lite .nav.scrolled, .lite .lightbox, .lite .palette, .lite .gl-index button.on, .lite .dd-nav button, .lite .gl-card, .lite .gl-card.front { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 .lite .nav.scrolled { background: var(--paper); }
 .lite .gl-orbs, .lite .cursor, .lite .hero-stickers { display: none !important; }
