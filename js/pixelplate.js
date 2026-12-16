@@ -95,7 +95,7 @@ export async function initPixelPlate({ plate, frame, img }) {
     const mx = innerWidth > 900 ? imgW * .7 : imgW * .22, my = imgH * .3;
     cw = imgW + mx * 2; ch = imgH + my * 2;
     canvas.style.cssText = `left:${img.offsetLeft - mx}px;top:${img.offsetTop - my}px;width:${cw}px;height:${ch}px`;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(cw, ch, false);
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, (window.__perf && window.__perf.dpr) || 2)); renderer.setSize(cw, ch, false);
     const hw = 1.25 * ch / imgH;                                      // visible world height at z = 0
     camera.aspect = cw / ch; camera.position.z = hw / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     camera.updateProjectionMatrix();

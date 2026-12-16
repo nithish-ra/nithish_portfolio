@@ -13,10 +13,33 @@
   <link rel="preload" href="fonts/instrument-serif-normal-latin-2d243d.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/instrument-serif-italic-latin-52a6c2.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/inter-tight-normal-latin-1bf6b3.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/styles.css?v=20261215d" />
-  <link rel="modulepreload" href="vendor/three.module.min.js" />
-  <link rel="modulepreload" href="js/hero3d.js" />
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/styles.css?v=20261216a" />
+  <script>
+  /* Performance tier, decided before first paint: full | balanced | lite.
+     Priority: ?lite / ?balanced / ?full in the link, then the visitor's saved choice, then an automatic downgrade
+     made earlier in this session (js/perf.js), then reduced-motion => lite. Everything else = full (the normal site). */
+  (function () {
+    var d = document.documentElement, mode = null, auto = false, weak = false;
+    d.classList.add('js');
+    try {
+      var q = location.search.match(/[?&](lite|balanced|full)(&|=|$)/);
+      if (q) mode = q[1];
+      if (!mode) { var s = localStorage.getItem('nr-perf'); if (s === 'lite' || s === 'balanced' || s === 'full') mode = s; }
+    } catch (e) {}
+    if (!mode) { try { var a = sessionStorage.getItem('nr-auto'); if (a === 'lite' || a === 'balanced') { mode = a; auto = true; } } catch (e) {} }
+    if (!mode && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) mode = 'lite';
+    if (!mode) mode = 'full';
+    try {
+      var n = navigator, c = n.connection;
+      weak = (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || (n.deviceMemory && n.deviceMemory <= 4) || !!(c && c.saveData);
+    } catch (e) {}
+    window.__perf = { mode: mode, auto: auto, weak: !!weak, dpr: mode === 'lite' ? 1 : mode === 'balanced' ? 1.25 : 2 };
+    if (mode !== 'full') d.classList.add(mode);
+    if (mode !== 'lite') ['vendor/three.module.min.js', 'js/hero3d.js'].forEach(function (h) {   // the 3D files are not even downloaded in lite mode
+      var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = h; document.head.appendChild(l);
+    });
+  })();
+  </script>
 </head>
 <body>
 
@@ -48,6 +71,7 @@
   </nav>
   <div class="nav-right">
     <span class="nav-clock" id="clock" title="Local time in Chennai">--:-- IST</span>
+    <div class="perf" id="perf"></div>
     <button class="kbd-btn" id="palette-open" aria-label="Open command palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>
     <a href="#contact" class="nav-cta" data-magnetic>Contact</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
@@ -563,6 +587,6 @@
   </div>
 </div>
 
-<script type="module" src="js/main.js?v=20261215a"></script>
+<script type="module" src="js/main.js?v=20261216a"></script>
 </body>
 </html>

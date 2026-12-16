@@ -7,16 +7,18 @@
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const perf = window.__perf || { mode: 'full', dpr: 2 };
+const lite = perf.mode === 'lite', balanced = perf.mode === 'balanced';
+const reduced = lite || matchMedia('(prefers-reduced-motion: reduce)').matches;   // lite behaves like reduced-motion
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const root = document.documentElement;
 const pad = (n, l) => String(Math.round(n)).padStart(l, '0');
 
-const canWebGL = (() => { try { const gl = document.createElement('canvas'); const x = gl.getContext('webgl2') || gl.getContext('webgl'); if (!x) return false; const l = x.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return true; } catch { return false; } })();   // the probe context is released straight away
+const canWebGL = !lite && (() => { try { const gl = document.createElement('canvas'); const x = gl.getContext('webgl2') || gl.getContext('webgl'); if (!x) return false; const l = x.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return true; } catch { return false; } })();   // the probe context is released straight away
 
 /* ─── shared particle fx (sparks, confetti, SIX!) ─── */
 let fx = null;
-import('./fx.js').then(m => { fx = m.initFx(reduced); }).catch(err => console.warn('[fx] disabled:', err));
+if (!lite) import('./fx.js').then(m => { fx = m.initFx(reduced); }).catch(err => console.warn('[fx] disabled:', err));
 document.addEventListener('pointerdown', e => {
   if (!fx || e.target.closest('input, textarea, .palette, .lightbox, .sticker')) return;
   fx.burst(e.clientX, e.clientY, { n: 9, speed: 4.2, size: 3, g: .12 });
@@ -146,7 +148,7 @@ function startReveals() {
 })();
 
 /* ─── cursor, magnetic buttons, tilt ─── */
-if (finePointer && !reduced) {
+if (finePointer && !reduced && !balanced) {
   const cur = $('#cursor'), lab = $('#cursor-label');
   let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
   addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
@@ -331,7 +333,7 @@ if (canWebGL) shown.then(() => idle(() => ['pixelplate', 'ball', 'machine', 'dev
 
 /* ─── glass deck for the stack (lazy) ─── */
 (function glassDeck() {
-  const pin = $('#gl-pin'); if (!pin) return;
+  const pin = $('#gl-pin'); if (!pin || lite) return;   // lite: the stack stays a plain flat grid
   import('./glassdeck.js').then(m => m.initGlassDeck({ section: $('#skills'), pin, stage: $('#gl-stage'), cards: $$('.gl-card'), buttons: $$('#gl-index button'), reduced }))
     .catch(err => console.warn('[glassdeck] disabled:', err));
 })();
@@ -367,7 +369,7 @@ if (canWebGL) shown.then(() => idle(() => ['pixelplate', 'ball', 'machine', 'dev
   const g = cv.getContext('2d'), msg = $('#kp-msg'), bestEl = $('#kp-best'), mapEl = $('#kp-map'), cntEl = $('#kp-count');
   const MAP = ['Reads the bowler → reads the logs', 'Quick hands → low-latency code', 'Stumping → catching bugs before they run', "Captain's calls → owning the architecture", 'Staying low → staying calm in prod'];
   let W = 0, H = 0, state = 'idle', t0 = 0, D = 1.2, lane = 0, best = null, caught = 0, res = null, vis = false, raf = 0, lastMsg = 0;
-  const dpr = Math.min(devicePixelRatio, 2);
+  const dpr = Math.min(devicePixelRatio, perf.dpr);
   const size = () => { W = box.clientWidth; H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
   new ResizeObserver(size).observe(box); size();
   const say = (b, s) => { msg.innerHTML = `<b>${b}</b><span>${s}</span>`; };
@@ -438,6 +440,7 @@ if (canWebGL) shown.then(() => idle(() => ['pixelplate', 'ball', 'machine', 'dev
 })();
 
 /* ─── optional frame-rate readout: only when the link has ?fps ─── */
+import('./perf.js').then(m => m.initPerf()).catch(() => {});
 if (/[?&]fps(&|=|$)/.test(location.search)) import('./fps.js').catch(() => {});
 
 /* ─── for the curious ─── */

@@ -103,7 +103,7 @@ export function initBall(container, { reduced, onBounce } = {}) {
 
   function resize() {
     const r = container.getBoundingClientRect(), W = Math.max(1, r.width), H = Math.max(1, r.height);
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, H, false);
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, (window.__perf && window.__perf.dpr) || 2)); renderer.setSize(W, H, false);
     canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
     camera.aspect = W / H; camera.updateProjectionMatrix();
   }
