@@ -1308,3 +1308,17 @@ html:not(.js) .w > span { transform: none; }
 .balanced .gl-orbs i { animation: none; filter: blur(40px); }
 .balanced .nav.scrolled, .balanced .lightbox, .balanced .palette, .balanced .gl-index button.on, .balanced .dd-nav button { backdrop-filter: none; -webkit-backdrop-filter: none; }
 .balanced .cursor { display: none !important; }
+.lite .hero-canvas { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 560'><g fill='none' stroke='%2312110e' stroke-opacity='.22' stroke-width='1.2'><circle cx='280' cy='280' r='96'/><circle cx='280' cy='280' r='170' stroke-dasharray='3 7'/><circle cx='280' cy='280' r='248' stroke-opacity='.12'/></g><g stroke='%2312110e' stroke-opacity='.3' stroke-width='1.2'><path d='M280 280 L150 150 M280 280 L430 130 M280 280 L470 330 M280 280 L190 440 M280 280 L380 470 M150 150 L430 130 M430 130 L470 330 M190 440 L380 470 M470 330 L380 470 M150 150 L190 440'/></g><g fill='%23f1eee6' stroke='%2312110e' stroke-width='1.5'><circle cx='150' cy='150' r='9'/><circle cx='430' cy='130' r='9'/><circle cx='470' cy='330' r='9'/><circle cx='190' cy='440' r='9'/><circle cx='380' cy='470' r='9'/></g><circle cx='280' cy='280' r='34' fill='%23ff3b1f'/><circle cx='280' cy='280' r='52' fill='none' stroke='%23ff3b1f' stroke-opacity='.45' stroke-width='1.5'/><g fill='%2312110e' font-family='monospace' font-size='11' letter-spacing='1.5'><text x='168' y='142'>LLM</text><text x='446' y='122'>RAG</text><text x='486' y='334'>AGENTS</text><text x='205' y='458'>BACKEND</text><text x='396' y='490'>SECURITY</text></g></svg>") no-repeat right 4vw center / min(40vw, 540px); }
+@media (max-width: 820px) { .lite .hero-canvas { background-position: center; background-size: min(78vw, 360px); opacity: .85; } }
+.lite .hero-labels, .lite .hero-tip, .lite .legend { display: none; }
+/* Experience: a 2 x 2 grid of cards instead of the pinned machine */
+.lite .machine-flat .mach-stick { padding: 4.5rem 0 2.5rem; }
+.lite .mach-panels { width: 100%; flex: none; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+.lite .mach-panel { margin: 0; padding: 1.7rem 1.8rem 1.4rem; border: 1px solid rgba(241,238,230,.16); border-radius: 14px; background: linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,.015)); box-shadow: 0 18px 40px -26px rgba(0,0,0,.8); }
+.lite .mach-panel h3 { padding-right: 4.5rem; }
+@media (max-width: 820px) { .lite .mach-panels { grid-template-columns: minmax(0, 1fr); } .lite .mach-panel { padding: 1.3rem 1.2rem 1.1rem; } }
+/* Beyond: the cricket-ball cell is gone, so the keeper game sits beside the scorecard and captain cards */
+.lite .bento.trophies > .score { grid-column: 1; grid-row: 1; }
+.lite .bento.trophies > .b-mates { grid-column: 1; grid-row: 2; }
+.lite .bento.trophies > .keeper { grid-column: 2; grid-row: 1 / span 2; min-height: 460px; }
+@media (max-width: 900px) { .lite .bento.trophies > .score, .lite .bento.trophies > .b-mates, .lite .bento.trophies > .keeper { grid-column: 1; grid-row: auto; } .lite .bento.trophies > .keeper { min-height: 380px; } }
